@@ -1,0 +1,12 @@
+#host .portrait {padding:0;border:0;background:none;overflow:visible}
+#host .portrait::before {content:none}
+#host .portrait img {display:block;border-radius:var(--radius,20px);mask-image:none}
+@media (min-width:851px) {
+  #host .portrait {align-self:stretch;position:relative;width:100%;max-width:none;margin:0}
+  #host .portrait img {position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:848/1264;object-fit:contain}
+}
+@media (max-width:850px) {
+  #host .portrait img {width:auto;max-width:100%;height:auto;margin-inline:auto}
+}
+#history img[src$="alexandra-history-white.webp"] {filter:none}
+#speakers .speaker:not(:last-child)>img[src$="alexandra-headliner-coral-full.webp"] {object-position:50% 22%}
