@@ -213,7 +213,14 @@ for (const file of importedFiles) {
   try { await access(target); throw new Error(`Output collision: ${file}`); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   await mkdir(dirname(target), { recursive: true });
-  await copyFile(resolve(root, staticSource, file), target);
+  const source = resolve(root, staticSource, file);
+  if (edition === 'com' && file === 'method-fest/index.html') {
+    const slug = 'method-fest';
+    const landing = withPremiumConsent(await readFile(source, 'utf8'), edition, { slug, webinar: true });
+    await writeFile(target, withAnalytics(landing, edition, { consentCookie: 'agk_cookie_consent_method-fest' }));
+  } else {
+    await copyFile(source, target);
+  }
 }
 // COM still has no homepage. Preserve an imported 404 page if supplied later.
 if (!importedFiles.includes('404.html')) await writeFile(resolve(output, '404.html'), errorPage());
