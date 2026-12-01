@@ -214,7 +214,7 @@ for (const file of importedFiles) {
   catch (error) { if (error.code !== 'ENOENT') throw error; }
   await mkdir(dirname(target), { recursive: true });
   const source = resolve(root, staticSource, file);
-  if (edition === 'com' && file === 'method-fest/index.html') {
+  if (edition === 'com' && ['method-fest/index.html', 'method-fest/thanks/index.html'].includes(file)) {
     const slug = 'method-fest';
     const landing = withPremiumConsent(await readFile(source, 'utf8'), edition, { slug, webinar: true });
     await writeFile(target, withAnalytics(landing, edition, { consentCookie: 'agk_cookie_consent_method-fest' }));
