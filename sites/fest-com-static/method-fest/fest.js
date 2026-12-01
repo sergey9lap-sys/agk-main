@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];all('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());all('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
-new IntersectionObserver(([e])=>q('.sticky').hidden=e.isIntersecting).observe(q('#tickets'));
+const rail=q('.reel'),photos=[...rail.children],motion=matchMedia('(prefers-reduced-motion: reduce)');let paused=motion.matches,visible=false,timer;const step=()=>photos[1].offsetLeft-photos[0].offsetLeft,idx=()=>Math.min(9,Math.round(rail.scrollLeft/step())),move=n=>rail.scrollTo({left:step()*((n+10)%10),behavior:motion.matches?'instant':'smooth'});function schedule(){clearInterval(timer);if(!paused&&visible&&!document.hidden)timer=setInterval(()=>move(idx()+1),4200);q('#play').textContent=paused?'Автопоказ':'Пауза';q('#play').setAttribute('aria-pressed',String(paused))}q('#play').onclick=()=>{paused=!paused;schedule()};all('[data-dir]').forEach(b=>b.onclick=()=>{move(idx()+Number(b.dataset.dir));schedule()});rail.onscroll=()=>q('#count').textContent=`${idx()+1} / 10`;new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(rail);document.addEventListener('visibilitychange',schedule);new IntersectionObserver(([e])=>q('.sticky').hidden=e.isIntersecting).observe(q('#tickets'));
 
 // Keep the selected question under the pointer when a preceding answer closes.
 document.querySelectorAll('#faq summary').forEach(summary => {
