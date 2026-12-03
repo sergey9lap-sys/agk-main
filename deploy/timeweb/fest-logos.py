@@ -4,6 +4,10 @@ import fcntl, os, shutil, time
 
 assets = Path(__file__).resolve().parents[2]/'sites/fest-com-static/method-fest/assets'
 logos = {
+    'sasha-partner-logo-0.png': 'shock-milk.svg',
+    'sasha-partner-logo-4.png': 'sber-brand.png',
+    'sasha-partner-logo-5.png': 'franklincovey-light.svg',
+    'vk-color.svg': 'vk-brand.svg',
     'sasha-partner-logo-3.png': 'wai-thai-official.svg',
 }
 
