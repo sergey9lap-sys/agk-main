@@ -226,4 +226,16 @@ for (const file of importedFiles) {
 if (!importedFiles.includes('404.html')) await writeFile(resolve(output, '404.html'), errorPage());
 await applyAutoweb(output);
 await applyShortAutoweb(output);
+if (edition === 'ru') {
+  const dir = resolve(output, 'web121126');
+  await copyFile(resolve(root, 'sites/fest-com-static/method-fest/metric-client.js'), resolve(dir, 'metric-client.js'));
+  for (const file of ['index.html', 'registration/index.html']) {
+    const path = resolve(dir, file);
+    const html = await readFile(path, 'utf8');
+    const wrapper = file.startsWith('registration/') ? ' data-wrapper="1"' : '';
+    const tag = `<script src="/web121126/metric-client.js" data-counter="110484880" data-consent="agk_cookie_consent_web121126"${wrapper}></script>`;
+    if (!html.includes('</head>')) throw Error('Missing webinar head: '+file);
+    await writeFile(path, html.replace('</head>', tag+'</head>'));
+  }
+}
 console.log(`AGK ${edition}: ${output}`);
