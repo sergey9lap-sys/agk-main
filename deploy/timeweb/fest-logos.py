@@ -22,11 +22,17 @@ def publish(base):
         if 'assets/'+before not in html and 'assets/'+after not in html:
             raise ValueError('Missing logo '+before)
         html = html.replace('assets/'+before,'assets/'+after)
+    style = '<link rel="stylesheet" href="partner-cells.css?v=1">'
+    if style not in html:
+        if html.count('</head>') != 1 or 'id="partners"' not in html:
+            raise ValueError('Unexpected festival page')
+        html = html.replace('</head>',style+'\n</head>')
     release = old.parent/('festival-logos-'+str(time.time_ns()))
     shutil.copytree(old,release,symlinks=True,copy_function=os.link)
     site = release/'method-fest'
     files = {site/'assets'/name:(assets/name).read_bytes() for name in logos.values()}
     files[site/'index.html'] = html.encode()
+    files[site/'partner-cells.css'] = (assets.parent/'partner-cells.css').read_bytes()
     for dest, data in files.items():
         if dest.resolve()!=dest:
             raise ValueError('Unexpected link '+str(dest))

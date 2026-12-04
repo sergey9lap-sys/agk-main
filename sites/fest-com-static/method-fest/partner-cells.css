@@ -1,0 +1,48 @@
+/* Keep incomplete rows centred and separate every pair of marks. */
+#partners .logos {
+  --cols: 7;
+  --gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+#partners .logos::after { content: none; }
+#partners .logos > div {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% + var(--gap)) / var(--cols) - var(--gap) - 0.05px);
+  min-width: 0;
+  height: 96px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #d79961;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #511329, #25141e);
+}
+#partners .logos img {
+  width: 100%;
+  max-width: 165px;
+  height: 48px;
+  object-fit: contain;
+  object-position: center;
+}
+#partners .logos img[src*="shock-milk"] { height: 52px; }
+#partners .logos img[src*="wai-thai"] { height: 60px; }
+#partners .logos img[src*="freedom-awards"] { height: 54px; }
+#partners .logos img[src*="vk-brand"] { height: 42px; }
+#partners .logos img[src*="sber-brand"] { max-width: 132px; }
+#partners .logos img[src*="biomed"] { max-width: 134px; }
+@media (max-width: 1199px) {
+  #partners .logos { --cols: 4; }
+}
+@media (max-width: 679px) {
+  #partners .logos { --cols: 2; --gap: 9px; }
+  #partners .logos > div { height: 86px; padding: 10px 14px; }
+}
