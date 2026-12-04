@@ -3,14 +3,6 @@ from pathlib import Path
 import fcntl, os, shutil, time
 
 assets = Path(__file__).resolve().parents[2]/'sites/fest-com-static/method-fest/assets'
-logos = {
-    'sasha-partner-logo-0.png': 'shock-milk.svg',
-    'sasha-partner-logo-4.png': 'sber-brand.png',
-    'sasha-partner-logo-5.png': 'franklincovey-light.svg',
-    'vk-color.svg': 'vk-brand.svg',
-    'sasha-partner-logo-3.png': 'wai-thai-official.svg',
-}
-
 def publish(base):
     current = base/'current'
     old = current.resolve(strict=True)
@@ -18,11 +10,21 @@ def publish(base):
         raise ValueError('Unexpected release root')
     original = old/'method-fest/index.html'
     html = original.read_bytes().decode()
-    for before, after in logos.items():
-        if 'assets/'+before not in html and 'assets/'+after not in html:
-            raise ValueError('Missing logo '+before)
-        html = html.replace('assets/'+before,'assets/'+after)
-    style = '<link rel="stylesheet" href="partner-cells.css?v=1">'
+    source = (assets.parent/'index.html').read_text()
+    start = '<div class="grid six logos">'
+    end = '<p class="partner-invite">'
+    def grid(page):
+        if page.count(start) != 1 or page.count(end) != 1:
+            raise ValueError('Unexpected partner markup')
+        a = page.index(start, page.index('id="partners"'))
+        return page[a:page.index(end, a)]
+    new = grid(source)
+    old_grid = grid(html)
+    extra = '<div><img src="assets/palchiki.svg" alt="Пальчики" loading="lazy"></div>'
+    if new.count('<img ') != 8 or extra not in new or old_grid not in (new, new.replace(extra, '')):
+        raise ValueError('Partner list changed, review before publishing')
+    html = html.replace(old_grid, new).replace('partner-cells.css?v=1','partner-cells.css?v=2')
+    style = '<link rel="stylesheet" href="partner-cells.css?v=2">'
     if style not in html:
         if html.count('</head>') != 1 or 'id="partners"' not in html:
             raise ValueError('Unexpected festival page')
@@ -30,7 +32,7 @@ def publish(base):
     release = old.parent/('festival-logos-'+str(time.time_ns()))
     shutil.copytree(old,release,symlinks=True,copy_function=os.link)
     site = release/'method-fest'
-    files = {site/'assets'/name:(assets/name).read_bytes() for name in logos.values()}
+    files = {site/'assets'/name:(assets/name).read_bytes() for name in ['palchiki.svg']}
     files[site/'index.html'] = html.encode()
     files[site/'partner-cells.css'] = (assets.parent/'partner-cells.css').read_bytes()
     for dest, data in files.items():

@@ -1,48 +1,63 @@
-/* Keep incomplete rows centred and separate every pair of marks. */
+/* Same reading order as the partner slide, with a divider between every pair. */
 #partners .logos {
-  --cols: 7;
-  --gap: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap);
+  --line: #ba8259;
+  --mark: clamp(62px, 7.2vw, 100px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
   padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  overflow: visible;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 20px);
+  background: linear-gradient(125deg, #51142d, #28151e);
 }
 #partners .logos::after { content: none; }
 #partners .logos > div {
-  box-sizing: border-box;
-  flex: 0 0 calc((100% + var(--gap)) / var(--cols) - var(--gap) - 0.05px);
-  min-width: 0;
-  height: 96px;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  padding: 12px;
-  border: 1px solid #d79961;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #511329, #25141e);
+  min-width: 0;
+  height: auto;
+  padding: calc(var(--mark) * .32) 7%;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
+#partners .logos > div::before,
+#partners .logos > div::after {
+  content: "";
+  position: absolute;
+  background: var(--line);
+  opacity: .78;
+  pointer-events: none;
+}
+#partners .logos > div::before { inset: 12% 0 12% auto; width: 1px; }
+#partners .logos > div:nth-child(4n)::before { content: none; }
+#partners .logos > div::after { inset: auto 4% 0; height: 1px; }
+#partners .logos > div:nth-last-child(-n+4)::after { content: none; }
 #partners .logos img {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 165px;
-  height: 48px;
+  max-width: 260px;
+  height: var(--mark);
   object-fit: contain;
   object-position: center;
 }
-#partners .logos img[src*="shock-milk"] { height: 52px; }
-#partners .logos img[src*="wai-thai"] { height: 60px; }
-#partners .logos img[src*="freedom-awards"] { height: 54px; }
-#partners .logos img[src*="vk-brand"] { height: 42px; }
-#partners .logos img[src*="sber-brand"] { max-width: 132px; }
-#partners .logos img[src*="biomed"] { max-width: 134px; }
-@media (max-width: 1199px) {
-  #partners .logos { --cols: 4; }
+#partners .logos img[src*="vk-brand"] { padding: calc(var(--mark) * .08); }
+#partners .logos img[src$="freedom-awards.png"],
+#partners .logos img[src$="palchiki.svg"] {
+  background: #fff8e7;
+  border-radius: 10px;
+  padding: calc(var(--mark) * .09) 6%;
+  filter: none;
 }
 @media (max-width: 679px) {
-  #partners .logos { --cols: 2; --gap: 9px; }
-  #partners .logos > div { height: 86px; padding: 10px 14px; }
+  #partners .logos {
+    --mark: clamp(46px, 14vw, 74px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #partners .logos > div:nth-child(2n)::before { content: none; }
+  #partners .logos > div:nth-last-child(3)::after,
+  #partners .logos > div:nth-last-child(4)::after { content: ""; }
 }
