@@ -1,4 +1,5 @@
 {
+  "mk-mm": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
   "metodologiya": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
   "mentoring": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
   "method-club": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
