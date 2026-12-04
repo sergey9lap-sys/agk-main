@@ -26,9 +26,11 @@ def publish(base):
     html = html.replace(old_grid, new).replace('partner-cells.css?v=1','partner-cells.css?v=2')
     style = '<link rel="stylesheet" href="partner-cells.css?v=2">'
     if style not in html:
-        if html.count('</head>') != 1 or 'id="partners"' not in html:
+        # The optimized RU page omits the optional closing head tag.
+        marker = '</head>' if '</head>' in html else '<body>'
+        if html.count(marker) != 1 or html.index(marker) > html.index('id="partners"'):
             raise ValueError('Unexpected festival page')
-        html = html.replace('</head>',style+'\n</head>')
+        html = html.replace(marker, style+'\n'+marker, 1)
     release = old.parent/('festival-logos-'+str(time.time_ns()))
     shutil.copytree(old,release,symlinks=True,copy_function=os.link)
     site = release/'method-fest'
