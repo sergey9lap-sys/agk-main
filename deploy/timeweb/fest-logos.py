@@ -3,40 +3,55 @@ from pathlib import Path
 import fcntl, os, shutil, time
 
 assets = Path(__file__).resolve().parents[2]/'sites/fest-com-static/method-fest/assets'
-def publish(base):
+def publish(base, wordmark=False):
     current = base/'current'
     old = current.resolve(strict=True)
     if not current.is_symlink() or old.parent != base/'releases':
         raise ValueError('Unexpected release root')
     original = old/'method-fest/index.html'
     html = original.read_bytes().decode()
-    source = (assets.parent/'index.html').read_text()
-    start = '<div class="grid six logos">'
-    end = '<p class="partner-invite">'
-    def grid(page):
-        if page.count(start) != 1 or page.count(end) != 1:
-            raise ValueError('Unexpected partner markup')
-        a = page.index(start, page.index('id="partners"'))
-        return page[a:page.index(end, a)]
-    new = grid(source)
-    old_grid = grid(html)
-    extra = '<div><img src="assets/palchiki.svg" alt="Пальчики" loading="lazy"></div>'
-    if new.count('<img ') != 8 or extra not in new or old_grid not in (new, new.replace(extra, '')):
-        raise ValueError('Partner list changed, review before publishing')
-    html = html.replace(old_grid, new).replace('partner-cells.css?v=1','partner-cells.css?v=2')
-    style = '<link rel="stylesheet" href="partner-cells.css?v=2">'
-    if style not in html:
-        # The optimized RU page omits the optional closing head tag.
+    if wordmark:
+        before = 'assets/mf25-horizontal-light.webp'
+        after = 'assets/mf25-horizontal-clean.svg'
+        if html.count(before) + html.count(after) != 9:
+            raise ValueError('Review changed festival logo references')
+        html = html.replace(before, after)
         marker = '</head>' if '</head>' in html else '<body>'
-        if html.count(marker) != 1 or html.index(marker) > html.index('id="partners"'):
+        if html.count(marker) != 1:
             raise ValueError('Unexpected festival page')
-        html = html.replace(marker, style+'\n'+marker, 1)
+        import re
+        html = re.sub(r'<link rel="stylesheet" href="wordmark[.]css[?]v=[0-9]+">', '', html)
+        html = html.replace(marker, '<link rel="stylesheet" href="wordmark.css?v=1">'+marker, 1)
+        paths = [after, 'wordmark.css']
+    else:
+        source = (assets.parent/'index.html').read_text()
+        start = '<div class="grid six logos">'
+        end = '<p class="partner-invite">'
+        def grid(page):
+            if page.count(start) != 1 or page.count(end) != 1:
+                raise ValueError('Unexpected partner markup')
+            a = page.index(start, page.index('id="partners"'))
+            return page[a:page.index(end, a)]
+        new = grid(source)
+        old_grid = grid(html)
+        extra = '<div><img src="assets/palchiki.svg" alt="Пальчики" loading="lazy"></div>'
+        if new.count('<img ') != 8 or extra not in new or old_grid not in (new, new.replace(extra, '')):
+            raise ValueError('Partner list changed, review before publishing')
+        html = html.replace(old_grid, new).replace('partner-cells.css?v=1','partner-cells.css?v=2')
+        style = '<link rel="stylesheet" href="partner-cells.css?v=2">'
+        if style not in html:
+            # The optimized RU page omits the optional closing head tag.
+            marker = '</head>' if '</head>' in html else '<body>'
+            if html.count(marker) != 1 or html.index(marker) > html.index('id="partners"'):
+                raise ValueError('Unexpected festival page')
+            html = html.replace(marker, style+'\n'+marker, 1)
+        paths = ['assets/palchiki.svg', 'partner-cells.css']
     release = old.parent/('festival-logos-'+str(time.time_ns()))
     shutil.copytree(old,release,symlinks=True,copy_function=os.link)
     site = release/'method-fest'
-    files = {site/'assets'/name:(assets/name).read_bytes() for name in ['palchiki.svg']}
+    files = {site/name:(assets.parent/name).read_bytes() for name in paths}
     files[site/'index.html'] = html.encode()
-    files[site/'partner-cells.css'] = (assets.parent/'partner-cells.css').read_bytes()
+
     for dest, data in files.items():
         if dest.resolve()!=dest:
             raise ValueError('Unexpected link '+str(dest))
@@ -55,4 +70,7 @@ def publish(base):
 if __name__=='__main__':
     with open('/run/lock/agk-main-update.lock','a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        publish(Path('/var/www/agk-main'))
+        import argparse
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--wordmark', action='store_true')
+        publish(Path('/var/www/agk-main'), parser.parse_args().wordmark)

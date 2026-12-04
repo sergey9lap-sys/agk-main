@@ -1,0 +1,14 @@
+/* The letters occupy 89 of the mark's 147 units. Align their base with Prata. */
+.section h2 img.fest-wordmark {
+  display: inline-block;
+  width: min(5.32em, 100%);
+  height: auto;
+  vertical-align: -.16em;
+  margin-inline-start: .055em;
+}
+@media (max-width: 760px) {
+  #partners .poster-copy, #about .poster-copy { container-type: inline-size; }
+  #partners .poster-copy h2, #about .poster-copy h2 {
+    font-size: clamp(18px, 9.15cqw, 40px);
+  }
+}
