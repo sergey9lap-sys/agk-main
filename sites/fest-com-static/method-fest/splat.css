@@ -1,0 +1,13 @@
+
+#partners .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+#partners .logos>div:nth-child(n)::before{content:""}
+#partners .logos>div:nth-child(3n)::before{content:none}
+#partners .logos>div:nth-child(n)::after{content:""}
+#partners .logos>div:nth-child(n+7)::after{content:none}
+#partners .logos img[src$="splat-logo.svg"]{filter:none}
+#visits .visit{display:grid;grid-template-columns:2fr 1fr;gap:28px;background:#2c1724;color:#fff5df;border:1px solid #b78152;padding:clamp(20px,4vw,48px);border-radius:22px;margin:24px 0}
+#visits .visit h4,#visits .visit aside{margin:18px 0 8px;color:#ffcd87;font-size:1.18rem}
+#visits .visit-marks{display:flex;align-items:center;gap:8%;margin:20px 0}
+#visits .visit-marks img{width:45%;height:64px;object-fit:contain}
+#tickets a.trip{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){#visits .visit{grid-template-columns:1fr}#partners .logos>div{padding:14px 6%}#partners .logos img{max-width:100%}#partners .logos img[src$="freedom-awards.png"],#partners .logos img[src$="palchiki.svg"]{padding:4px}}

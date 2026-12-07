@@ -3,14 +3,31 @@ from pathlib import Path
 import fcntl, os, shutil, time
 
 assets = Path(__file__).resolve().parents[2]/'sites/fest-com-static/method-fest/assets'
-def publish(base, wordmark=False, partner=False):
+def restore(html,visit):
+    def insert(marker,part,after=False):
+        nonlocal html
+        if part in html:return
+        if html.count(marker)!=1:raise ValueError(marker)
+        html=html.replace(marker,marker+part if after else part+marker)
+    insert('<title>','<link rel="stylesheet" href="splat.css">')
+    insert('<div class="grid six logos">','<div><img src="assets/splat-logo.svg" alt="SPLAT"></div>',True)
+    insert('<li>VIP-посадка в зале</li>','<li>Одна индивидуальная онлайн-консультация с Александрой Горевой-Куртышевой до 30 минут</li><li><a class="trip" href="#visits">Бизнес-экскурсия в SPLAT</a> 18 декабря для первых 30 участников тарифа «Премиум»</li>')
+    insert('<section id="history"',visit)
+    return html
+
+def publish(base, wordmark=False, partner=False,splat=False):
     current = base/'current'
     old = current.resolve(strict=True)
     if not current.is_symlink() or old.parent != base/'releases':
         raise ValueError('Unexpected release root')
     original = old/'method-fest/index.html'
     html = original.read_bytes().decode()
-    if partner:
+    if splat:
+        source=(assets.parent/'index.html').read_text()
+        i=source.index('<section id="visits"')
+        html=restore(html,source[i:source.index('</section>',i)+10])
+        paths=['splat.css','assets/splat-logo.svg','assets/accent-key.webp']
+    elif partner:
         source=(assets.parent/'index.html').read_text()
         anchor='<p class="partner-invite">'
         start='<article class="fest-nb">'
@@ -85,5 +102,6 @@ if __name__=='__main__':
         parser = argparse.ArgumentParser()
         parser.add_argument('--wordmark', action='store_true')
         parser.add_argument('--partner',action='store_true')
+        parser.add_argument("--splat",action="store_true")
         args=parser.parse_args()
-        publish(Path('/var/www/agk-main'),args.wordmark,args.partner)
+        publish(Path('/var/www/agk-main'),args.wordmark,args.partner,args.splat)
