@@ -61,3 +61,40 @@
   #partners .logos > div:nth-last-child(3)::after,
   #partners .logos > div:nth-last-child(4)::after { content: ""; }
 }
+
+/* Nine partners. Each row fills the panel independently. */
+section#partners .grid.logos {
+  display:grid;
+  grid-template-columns:repeat(20,minmax(0,1fr));
+  grid-auto-rows:clamp(124px,11vw,164px);
+  gap:0;
+}
+section#partners .grid.logos > div:nth-child(n) {
+  grid-column:span 4;
+  grid-row:auto;
+  padding:16px 10%;
+  width:auto;
+  margin:0;
+  position:relative;
+}
+section#partners .grid.logos > div:nth-child(n+6) {grid-column:span 5}
+section#partners .grid.logos > div:nth-child(n)::before {
+  content:"";display:block;position:absolute;inset:18% 0 18% auto;
+  width:1px;height:auto;background:#bd865e;opacity:.85;
+}
+section#partners .grid.logos > div:nth-child(5)::before,
+section#partners .grid.logos > div:last-child::before {display:none}
+section#partners .grid.logos > div:nth-child(n)::after {
+  content:"";display:block;position:absolute;inset:auto 0 0;
+  height:1px;width:auto;background:#bd865e;opacity:.85;
+}
+section#partners .grid.logos > div:nth-child(n+6)::after {display:none}
+section#partners .grid.logos img {max-width:220px;height:clamp(68px,6vw,88px);object-fit:contain}
+@media(max-width:800px){
+  section#partners .grid.logos {grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(80px,23vw,128px)}
+  section#partners .grid.logos > div:nth-child(n){grid-column:span 1;padding:8px 7%}
+  section#partners .grid.logos > div:nth-child(5)::before,
+  section#partners .grid.logos > div:nth-child(6)::after {display:block}
+  section#partners .grid.logos > div:nth-child(3n)::before {display:none}
+  section#partners .grid.logos img {height:clamp(40px,12vw,76px)}
+}

@@ -15,14 +15,18 @@ def restore(html,visit):
     insert('<section id="history"',visit)
     return html
 
-def publish(base, wordmark=False, partner=False,splat=False):
+def publish(base, wordmark=False, partner=False,splat=False,grid=False):
     current = base/'current'
     old = current.resolve(strict=True)
     if not current.is_symlink() or old.parent != base/'releases':
         raise ValueError('Unexpected release root')
     original = old/'method-fest/index.html'
     html = original.read_bytes().decode()
-    if splat:
+    if grid:
+        html=html.replace('partner-cells.css?v=2','partner-cells.css?v=3')
+        if html.count('partner-cells.css?v=3')!=1: raise ValueError('Check stylesheet')
+        paths=['partner-cells.css']
+    elif splat:
         source=(assets.parent/'index.html').read_text()
         i=source.index('<section id="visits"')
         html=restore(html,source[i:source.index('</section>',i)+10])
@@ -103,5 +107,6 @@ if __name__=='__main__':
         parser.add_argument('--wordmark', action='store_true')
         parser.add_argument('--partner',action='store_true')
         parser.add_argument("--splat",action="store_true")
+        parser.add_argument('--grid',action='store_true')
         args=parser.parse_args()
-        publish(Path('/var/www/agk-main'),args.wordmark,args.partner,args.splat)
+        publish(Path('/var/www/agk-main'),args.wordmark,args.partner,args.splat,args.grid)
