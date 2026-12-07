@@ -3,14 +3,25 @@ from pathlib import Path
 import fcntl, os, shutil, time
 
 assets = Path(__file__).resolve().parents[2]/'sites/fest-com-static/method-fest/assets'
-def publish(base, wordmark=False):
+def publish(base, wordmark=False, partner=False):
     current = base/'current'
     old = current.resolve(strict=True)
     if not current.is_symlink() or old.parent != base/'releases':
         raise ValueError('Unexpected release root')
     original = old/'method-fest/index.html'
     html = original.read_bytes().decode()
-    if wordmark:
+    if partner:
+        source=(assets.parent/'index.html').read_text()
+        anchor='<p class="partner-invite">'
+        start='<article class="fest-nb">'
+        card=source[source.index(start):source.index(anchor)]
+        tag='<link rel="stylesheet" href="partner-nb.css">'
+        end='</head>' if '</head>' in html else '<body>'
+        if html.count(anchor)!=1 or end not in html: raise ValueError('Check partners')
+        if start not in html: html=html.replace(anchor,card+anchor)
+        if tag not in html: html=html.replace(end,tag+end,1)
+        paths=['assets/nadezhda-brusnitsyna.webp','partner-nb.css']
+    elif wordmark:
         before = 'assets/mf25-horizontal-light.webp'
         after = 'assets/mf25-horizontal-clean.svg'
         if html.count(before) + html.count(after) != 9:
@@ -73,4 +84,6 @@ if __name__=='__main__':
         import argparse
         parser = argparse.ArgumentParser()
         parser.add_argument('--wordmark', action='store_true')
-        publish(Path('/var/www/agk-main'), parser.parse_args().wordmark)
+        parser.add_argument('--partner',action='store_true')
+        args=parser.parse_args()
+        publish(Path('/var/www/agk-main'),args.wordmark,args.partner)
