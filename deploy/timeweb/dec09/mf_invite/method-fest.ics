@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AGK//Method Fest Invitation//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:method-fest-20261219@agk-edu.ru
+DTSTAMP:20261209T130000Z
+SEQUENCE:1
+DTSTART:20261219T070000Z
+DTEND:20261219T150000Z
+SUMMARY:Метод Фест — большой продуктовый х
+ акатон
+LOCATION:Москва\, Международное ш.\, 28Б\, стр. 5
+DESCRIPTION:Приглашение и актуальная информа
+ ция: https://agk-edu.ru/mf_invite/\nВстреча гостей в 10
+ :00 мск. Завершение программы в 18:00 мск. Д
+ ресс-код: Smart casual.
+URL:https://agk-edu.ru/mf_invite/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
