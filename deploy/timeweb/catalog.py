@@ -5,7 +5,7 @@ locks=[open('/run/lock/'+n+'.lock','a') for n in ('agk-main-update','agk-moderat
 for f in locks:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
 old=(root/'current').resolve(strict=True)
 assert old.parent==root/'releases'
-for name,digest in {'index.html': '222fc393c050038a90636f8275bb0488d8b066b50f4c3a25f6580fdab77918ec', 'style.css': '19d1f69dc3f279ec62f5c8689e4618a3b640178a5837f0e6fecd29bb852227f7'}.items():
+for name,digest in {'index.html': '38c3508ba8cf20c2591b085d4026861d98e957f610eb22c1c39532a29317a7a7', 'style.css': '1aaf3f2e251c01f6c7927e48a759973c0d5ac9e9fadd27ddbfb78ae812b3469d'}.items():
  assert hashlib.sha256((old/'catalog'/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==digest,name
 src=Path(__file__).resolve().parents[2]/'sites/catalog/export'
 for n in ['moderator','metodologiya','mentoring','archetype','method-club']:
