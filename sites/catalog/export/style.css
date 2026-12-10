@@ -16,7 +16,7 @@ section{padding-block:clamp(42px,5vw,68px)}
 section>div{padding:0 9% 0 3%}
 section:nth-of-type(even) img{grid-column:2;grid-row:1}
 section:nth-of-type(even)>div{padding-right:3%}
-a{display:flex;align-items:center;justify-content:center;gap:18px;width:min(100%,346px);min-height:48px;padding:10px 14px;margin:24px auto 0;color:#160e03;background:radial-gradient(ellipse at top,#fff0bd,transparent 71%),linear-gradient(#ffd584,#da993e);box-shadow:inset 0 1px 2px #fff1c0,0 5px 20px #f6af301c;border-radius:60px;text-decoration:none;font-size:16px;font-weight:800;text-align:center}
+a{display:flex;align-items:center;justify-content:center;gap:18px;width:min(100%,346px);min-height:48px;padding:10px 14px;margin:24px auto 0;border-radius:60px;text-decoration:none;font-size:16px;font-weight:800;text-align:center}
 a:after{content:'→';font:25px/1 Arial}
 a:hover{filter:brightness(1.09)}
 a:focus-visible{outline:3px solid white;outline-offset:5px}
@@ -67,7 +67,7 @@ figure:before{content:'';position:absolute;left:50%;top:10%;height:121%;aspect-r
 figure img{position:relative;margin:auto;width:auto;height:126%;top:3%;mask-image:linear-gradient(black 59%,transparent 77%)}
 section{position:relative}
 section:before{content:'';position:absolute;top:0;left:5%;width:90%;height:1px;background:linear-gradient(90deg,transparent,#cc994e55,transparent)}
-a{margin-top:32px;color:#032329;background:linear-gradient(155deg,#80f4df,#36d7cd);box-shadow:inset 0 1px 1px #c5fff6,0 7px 28px #00c9b51c}
+a{margin-top:32px;color:#211006;background:linear-gradient(160deg,#ff9037,#ff681d);box-shadow:inset 0 1px 1px #ffbb74,0 7px 26px #ff681d24}
 @media(min-width:761px){
  body{font-size:clamp(16px,1.42vw,23px);line-height:1.45}
  header{grid-template-columns:52% 48%;padding-top:16px}
