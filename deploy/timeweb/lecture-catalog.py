@@ -5,14 +5,14 @@ locks=[open('/run/lock/'+n+'.lock','a') for n in ('agk-main-update','agk-moderat
 for f in locks:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
 old=(root/'current').resolve(strict=True)
 assert old.parent==root/'releases'
-expected={"reccurent-preview/index.html":"3569b297963784b53280a4450891ac0feef3bcb96cb07c81cd9245ba680be8e4","reccurent-preview/preview.css":"27559b7eed0b2901ae3c3a0f4aefa62a907d6e4f699b58a860c0c305e32be4dc"}
+expected={"reccurent-preview/index.html":"393c9a0668b9309529f570cedd8801e101df4a9c9653509b1d7a12bd9a3637c4","reccurent-preview/preview.css":"12cc12b56eabc1df597df1c3b9b73a52956b8a584ce286d207a938397c241633","reccurent-preview/details.js":"498da1c7f2e5e13dd5de3fb308b3e8754e75626ae6ac0eb88d1ac53910ba4201"}
 
 for name,digest in expected.items():
  assert hashlib.sha256((old/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==digest,name
 src=Path(__file__).resolve().parents[2]
 new=old.parent/('lecture-catalog-'+str(time.time_ns()))
 shutil.copytree(old,new,symlinks=True,copy_function=os.link)
-for name in [*expected,*["reccurent-preview/details.js","reccurent-preview/module1.webp","reccurent-preview/module2.webp","reccurent-preview/module3.webp","reccurent-preview/module4.webp","reccurent-preview/module5.webp","reccurent-preview/module6.webp","reccurent-preview/orbits.svg","reccurent-preview/paper.svg","reccurent-preview/role1.webp","reccurent-preview/role2.webp","reccurent-preview/role3.webp","reccurent-preview/role4.webp"]]:
+for name in [*expected,*(f"reccurent-preview/drawing{i}.svg" for i in range(1,5))]:
  target,file=name.split('/')
  source='sites/catalog/export' if target=='catalog' else 'sites/reccurent/preview'
  tmp=(new/name).with_suffix('.incoming')
