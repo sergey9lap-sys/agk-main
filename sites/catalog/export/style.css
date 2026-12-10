@@ -105,3 +105,23 @@ body{background-image:url("grain.svg")}
 
 @media(min-width:761px) and (max-width:1040px){.notes{flex-direction:column;gap:10px}}
 
+/* Interaction feedback stays inside the existing layout. */
+.cta{position:relative;overflow:hidden;isolation:isolate;touch-action:manipulation}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 32%,#fff8 49%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+.cta:focus-visible,.book:focus-visible{outline:3px solid #ffe6ba;outline-offset:6px}
+.cta:active{background:#ffad58;box-shadow:inset 0 3px 8px #7f320044}
+.book:active img{filter:brightness(1.13)}
+@media(prefers-reduced-motion:no-preference){
+ .cta,.cta:after,.roles svg,.facts svg,li:before,.notes>div{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,color .22s ease}
+ .cta:active{transform:scale(.97)}
+ .book:active img{transform:scale(.985)}
+ @media(hover:hover){
+  .cta:hover{transform:translateY(-4px);box-shadow:0 10px 32px #ff731e54,inset 0 1px #ffdb96;filter:brightness(1.06)}
+  .cta:hover:before,.cta:focus-visible:before{transform:translateX(120%);transition:transform .68s ease}
+  .cta:hover:after,.cta:focus-visible:after{transform:translateX(8px)}
+  .cta:active{transform:translateY(1px) scale(.98)}
+  .roles>div:hover svg,.facts>div:hover svg{transform:translateY(-3px) scale(1.1);filter:drop-shadow(0 0 6px #ffbd4c88)}
+  li:hover:before{background:#ffca70;color:#041a29;transform:scale(1.09)}
+  .notes>div:hover{background-color:#eabb6010;box-shadow:inset 0 0 18px #eabb6015}
+ }
+}
