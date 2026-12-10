@@ -348,10 +348,12 @@ body .shell{width:min(89%,1580px);max-width:none}
 @media(max-width:600px){.setting label{flex-basis:100%;margin-bottom:8px}.adjust{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.calc .meter i{transition:none}}
 
-/* The arch and the ornament share the same centre and radius. */
+/* Keep the portrait arch clean. */
 .hero .portrait-frame{container-type:inline-size}
 .hero .hero__portrait{border-radius:50cqw 50cqw 22px 22px}
-.hero .portrait-frame:before{inset:0 auto auto -9%;width:118%;aspect-ratio:1;transform:translateY(-7.62712%);mask-image:linear-gradient(black 56%,transparent 77%)}
+.hero .portrait-frame:before{content:none}
+.hero .hero__portrait{outline:none}
+.engraving.role{filter:none;mix-blend-mode:multiply;border-radius:0;mask-image:radial-gradient(ellipse,black 52%,transparent 72%)}
 .author .portrait-frame:before{display:none}
 .author .portrait-frame{clip-path:none}
 @media(min-width:1001px){.hero .hero__grid{padding-top:clamp(56px,5.6vw,98px)}}
