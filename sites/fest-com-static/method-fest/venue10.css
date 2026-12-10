@@ -1,0 +1,25 @@
+section#partners .grid.logos{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(132px,12vw,170px)}
+section#partners .grid.logos>div:nth-child(n){grid-column:auto;padding:10px 7%}
+section#partners .grid.logos>div:nth-child(n)::before,section#partners .grid.logos>div:nth-child(n)::after{content:"";display:block}
+section#partners .grid.logos>div:nth-child(5n)::before,section#partners .grid.logos>div:nth-child(n+6)::after{display:none}
+#partners .nb-mini{display:grid;justify-items:center;gap:6px;background:none;border:none;color:#fff1d3;font:600 clamp(13px,1.15vw,18px)/1.15 inherit;cursor:pointer;padding:0;font-family:inherit;font-size:clamp(13px,1.15vw,18px);line-height:1.15;text-align:center}
+section#partners .grid.logos .nb-mini img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 24%;padding:0}
+#nb-info{margin:auto;max-width:min(400px,88vw);padding:28px;background:#351124;color:#fff0d5;border:1px solid #bc895d;border-radius:20px}
+#nb-info::backdrop{background:#160613aa}
+#nb-info button{background:none;color:inherit;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+.bar .hours{display:block;font-size:.77em;text-align:right}
+#venue{scroll-margin-top:110px;background:linear-gradient(115deg,#350b21,#761432);color:#fff0d5}
+#venue .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+#venue h2{margin:0 0 .4em}
+#venue figure{margin:0}
+#venue img{width:100%;height:auto;border-radius:20px;display:block}
+#venue figcaption{font-size:14px;margin-top:10px}
+#venue .btn{margin-top:12px}
+#home .when{white-space:nowrap}
+@media(max-width:800px){
+section#partners .grid.logos{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}
+section#partners .grid.logos>div:nth-child(odd)::before,section#partners .grid.logos>div:nth-child(-n+8)::after{display:block}
+section#partners .grid.logos>div:nth-child(even)::before{display:none}
+section#partners .grid.logos .nb-mini img{width:48px;height:48px}
+#venue .wrap{grid-template-columns:1fr;gap:28px}
+}
