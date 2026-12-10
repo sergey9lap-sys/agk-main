@@ -148,3 +148,55 @@ body .shell{width:min(89%,1580px);max-width:none}
 .registration .books{object-fit:cover;object-position:left center;aspect-ratio:2/1}
 @media(min-width:1001px){.result__grid h2 br{display:none}.result__grid h2{text-wrap:balance}}
 @media(prefers-reduced-motion:reduce){.button,.cta,.book img{transition:none!important;transform:none!important}}
+/* Forest and linen */
+:root{--forest:#10392f;--linen:#f3e8d4;--deep:var(--forest);--ivory:var(--linen);--gold:#e6ca94;--gold2:#efd6a4;--muted:#ded7c7}
+.hero,.final{background:radial-gradient(ellipse at 80% 40%,#285341,transparent 60%),var(--forest)}
+.hero .hero__portrait{border-radius:var(--round);box-shadow:0 0 0 1px #ead5a94d}
+.hero .portrait-name{background:linear-gradient(transparent,#092c24);color:var(--linen)}
+.hero .portrait-name small,.result-list b{color:var(--gold)}
+.hero .hero__copy h1{text-wrap:balance}
+.hero .button,.final .button{background:#ffb052;color:#18291d;box-shadow:0 6px 22px #07181130}
+.hero .button:hover,.final .button:hover{background:#ffc06a;transform:translateY(-2px)}
+.audience,.program,.result,.calculator,.author{background:var(--forest)}
+.critical,.obstacles,.evolution,.registration,.calculator__card,.audience-list article,.program-list article,.gifts article{
+ background:var(--linen);color:var(--forest);--gold:#31634c;--gold2:#306047;--muted:#354e43;--line:#15372d35}
+.statement,.calculator .section-tag,.calculator h2 span,.calc__total strong,.calculator p,.calc__value span,.calc__total small,.calc__total span,.audience-list article>b,.program-list span,.registration h3{color:var(--forest)}
+.audience-list,.program-list{display:grid;gap:14px;background:none;border:none;border-radius:0}
+.audience-list article,.program-list article,.audience-list article:hover,.program-list article:hover{background:var(--linen);border:0;border-radius:22px}
+.obstacle-grid p,.critical .models,.evolution-track{background:var(--forest);color:var(--linen);--gold:#e5cc98;--gold2:#f1ddb1}
+.obstacle-grid b,.evolution-track i{color:#e5cc98}
+.evolution-track span{background:transparent}
+.evolution-track .active{background:var(--linen);color:var(--forest)}
+.cycle span{background:var(--forest)}
+.growth__line i{background:linear-gradient(#f1daaa,#b49761);transform-origin:bottom}
+.calc input{background:linear-gradient(90deg,var(--forest) var(--progress),#cfc5ac var(--progress))}
+.calc input::-webkit-slider-thumb{border-color:#b69b63}
+.registration .registration__grid{align-items:center;gap:32px 4%;color:var(--forest)}
+.registration__grid>h2,.registration__grid>.gifts,.registration__grid>p{grid-column:1/-1;margin:0;text-align:center;color:var(--forest)}
+.registration .books{margin:0;aspect-ratio:auto;object-fit:contain}
+.registration .getcourse-widget{position:static;top:auto;width:100%;max-width:none}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gifts article{background:var(--forest);color:var(--linen);padding:clamp(22px,2vw,38px);border-radius:24px}
+.gifts h3{color:#efd6a4;margin:0 0 14px}
+.gifts p{color:var(--linen);line-height:1.6;margin:0}
+@media(max-width:1000px){.gifts{grid-template-columns:1fr}.registration .books,.registration .getcourse-widget{max-width:570px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .playing .growth__line i{animation:riseBar .72s cubic-bezier(.2,.7,.2,1) backwards}
+ .playing .growth__line i:nth-child(2){animation-delay:.11s}
+ .playing .growth__line i:nth-child(3){animation-delay:.22s}
+ .playing .growth__line i:nth-child(4){animation-delay:.33s}
+ .playing .growth__line i:nth-child(5){animation-delay:.44s}
+ .cycle.playing:before{animation:orbit 32s linear infinite}
+ .cycle.playing:after{content:'';position:absolute;inset:17%;pointer-events:none;background:radial-gradient(circle at 50% 2%,#ffe5ad 4px,transparent 6px);animation:orbit 7s linear infinite}
+ .cycle.playing .cycle__center{animation:beat 3.5s ease-in-out infinite}
+ @keyframes riseBar{from{transform:scaleY(0)}}
+ @keyframes orbit{to{transform:rotate(360deg)}}
+ @keyframes beat{50%{box-shadow:0 0 0 12px #efd6a412;scale:1.04}}
+}
+.hero .hero__portrait{border-radius:48% 48% var(--round) var(--round)}
+@media(prefers-reduced-motion:no-preference){
+ .growth.playing li{animation:showPoint .45s ease-out .38s backwards}
+ .growth.playing li:nth-child(2){animation-delay:.55s}
+ .growth.playing li:nth-child(3){animation-delay:.72s}
+ @keyframes showPoint{from{opacity:0;translate:0 9px}}
+}

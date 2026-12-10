@@ -125,3 +125,8 @@ body{background-image:url("grain.svg")}
   .notes>div:hover{background-color:#eabb6010;box-shadow:inset 0 0 18px #eabb6015}
  }
 }
+@supports (background-clip:text){
+ @media screen and (forced-colors:none){
+ h1,h2{background:linear-gradient(112deg,#eeb552 0%,#fff1bf 23%,#d99b40 46%,#ffe8a2 68%,#f1b756 86%,#ffebbb);background-clip:text;color:transparent;padding:.12em .08em .08em;margin:-.12em -.08em -.08em}
+ }
+}

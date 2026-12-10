@@ -5,14 +5,14 @@ locks=[open('/run/lock/'+n+'.lock','a') for n in ('agk-main-update','agk-moderat
 for f in locks:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
 old=(root/'current').resolve(strict=True)
 assert old.parent==root/'releases'
-expected={'catalog/index.html': '20a845aa0183ece67308144bb93217fdf6a6db3d864445939db54424f7902f6c', 'catalog/style.css': 'e1b9ceef49bddb48c7094d276289d13ba5e3facda671798a450c2a5f104f1677', 'reccurent-preview/index.html': '58edb7723da1aa6f038cff496e03bc2a2798cee2103ab391365500a4304cb86d', 'reccurent-preview/preview.css': 'f15827008a7d3bcff48428b750d98f3e55f3c3639e290c07b2df12ebf8db457a'}
+expected={"catalog/index.html":"bd30c3d6f093b591b0dbe2bad91a942cc6ddc6a4fee5e4721a2c86deb94b2c06","catalog/style.css":"9e753159784b71d58049fa6e32a65379be277f0111ab849d903e61e1c33c1e87","reccurent-preview/index.html":"a99b0f031c9c685b9da8f9215bad572eba2374e17dbded7fb6547513dd9397be","reccurent-preview/preview.css":"d2b56edaa6b598abe1c9e1efcdca67af16350857cf342194bd5f8b3e8dffa36e"}
 
 for name,digest in expected.items():
  assert hashlib.sha256((old/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest()==digest,name
 src=Path(__file__).resolve().parents[2]
 new=old.parent/('lecture-catalog-'+str(time.time_ns()))
 shutil.copytree(old,new,symlinks=True,copy_function=os.link)
-for name in [*expected,'reccurent-preview/coral.webp']:
+for name in expected:
  target,file=name.split('/')
  source='sites/catalog/export' if target=='catalog' else 'sites/reccurent/preview'
  tmp=(new/name).with_suffix('.incoming')
