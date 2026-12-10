@@ -61,3 +61,32 @@ h1{text-wrap:wrap;letter-spacing:-.018em}
  section:first-of-type>div{padding-right:6%}
 }
 @media(max-width:370px){h1{font-size:8.8vw}}
+main{max-width:none;width:min(100%,1720px)}
+figure{position:relative;margin:0;width:100%;height:clamp(350px,31vw,530px);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#99703755,transparent 61%)}
+figure:before{content:'';position:absolute;left:50%;top:10%;height:121%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(125deg,#ffc26633,transparent 42%),radial-gradient(circle at 22% 9%,#fffad7 0,#ffbf53 1%,transparent 18%);border:1px solid #d2994e;box-shadow:inset 12px 14px 40px -22px #ffc26d,0 0 24px #f7ad4c29;mask-image:linear-gradient(black,transparent 69%)}
+figure img{position:relative;margin:auto;width:auto;height:126%;top:3%;mask-image:linear-gradient(black 59%,transparent 77%)}
+section{position:relative}
+section:before{content:'';position:absolute;top:0;left:5%;width:90%;height:1px;background:linear-gradient(90deg,transparent,#cc994e55,transparent)}
+a{margin-top:32px;color:#032329;background:linear-gradient(155deg,#80f4df,#36d7cd);box-shadow:inset 0 1px 1px #c5fff6,0 7px 28px #00c9b51c}
+@media(min-width:761px){
+ body{font-size:clamp(16px,1.42vw,23px);line-height:1.45}
+ header{grid-template-columns:52% 48%;padding-top:16px}
+ header>div,section:nth-of-type(even)>div{padding-left:10%}
+ section>div,section:first-of-type>div{padding:0 8% 0 3%}
+ section{padding-block:clamp(68px,6vw,108px)}
+ h1{font-size:min(4.98vw,85px)}
+ h2{font-size:clamp(31px,3vw,52px);letter-spacing:-.018em;text-wrap:pretty}
+ p{margin-top:18px;max-width:53ch}
+ .roles,.notes,.facts{margin-top:28px}
+ li{margin:12px 0}
+ a{width:min(38vw,370px);min-height:64px;font-size:clamp(15px,1.5vw,18px)}
+}
+@media(max-width:760px){
+ main{max-width:640px}
+ figure{order:-1;margin-bottom:12px;height:clamp(240px,71vw,350px)}
+ header{padding-bottom:40px}
+ section{padding:48px 0;gap:25px}
+ h1{font-size:min(8.8vw,45px)}
+ a{min-height:58px;font-size:16px}
+}
+@media(max-width:370px){a{font-size:14px}}
