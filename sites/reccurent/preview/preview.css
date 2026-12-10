@@ -200,3 +200,29 @@ body .shell{width:min(89%,1580px);max-width:none}
  .growth.playing li:nth-child(3){animation-delay:.72s}
  @keyframes showPoint{from{opacity:0;translate:0 9px}}
 }
+/* Lecture brief: portrait, form and book illustrations */
+.hero .hero__portrait img{object-position:50% 31%}
+.hero .portrait-name{background:linear-gradient(transparent,#071d18ed 70%)}
+.hero,.final{background-image:radial-gradient(ellipse at 82% 35%,#28534180,transparent 63%),repeating-radial-gradient(ellipse at 105% 118%,transparent 0 20px,#e8d6a50a 21px,transparent 22px 30px)}
+.final{background-position:center;background-size:cover}
+.registration .getcourse-widget{justify-self:center;width:min(100%,460px);min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;line-height:0;border-radius:20px}
+.registration .getcourse-widget iframe{display:block;margin:0;border:0}
+.gifts svg{display:block;margin-bottom:20px}
+.gifts article{background-image:radial-gradient(ellipse at top left,#315949,transparent 66%)}
+.audience-list article>b{font-family:var(--serif);color:inherit}
+@media(min-width:1001px){
+ .registration .registration__grid{grid-template-columns:minmax(0,1fr) minmax(380px,460px);column-gap:5%;max-width:1320px}
+ .registration .books{width:100%;margin:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .evolution-track.playing>*{animation:stepLight .55s ease-out backwards}
+ .evolution-track.playing>:nth-child(2){animation-delay:.12s}
+ .evolution-track.playing>:nth-child(3){animation-delay:.24s}
+ .evolution-track.playing>:nth-child(4){animation-delay:.36s}
+ .evolution-track.playing>:nth-child(5){animation-delay:.48s}
+ .evolution-track.playing>:nth-child(6){animation-delay:.6s}
+ .evolution-track.playing>:nth-child(7){animation-delay:.72s}
+ .evolution-track.playing>:nth-child(8){animation-delay:.84s}
+ .evolution-track.playing>:nth-child(9){animation-delay:.96s}
+ @keyframes stepLight{from{opacity:.18;translate:0 6px}55%{text-shadow:0 0 12px #f5d39588}}
+}

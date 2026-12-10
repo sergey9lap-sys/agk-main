@@ -4,9 +4,9 @@ export function nextSession(now=new Date()){
 }
 export function clockText(now=new Date()){
  const {start,seconds}=nextSession(now);
- return {date:new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(start),time:`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`,start:start.toISOString()};
+ return {date:new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'}).format(now),time:`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`,start:start.toISOString()};
 }
 if(typeof document!=='undefined'){
- const update=()=>{const v=clockText();for(const el of document.querySelectorAll('[data-autoweb]')){el.querySelector('[data-date]').textContent=v.date;el.querySelector('[data-countdown]').textContent=v.time;el.querySelector('time').dateTime=v.start;}};
+ const update=()=>{const v=clockText();for(const el of document.querySelectorAll('[data-autoweb]')){el.querySelector('[data-date]').textContent=v.date;el.querySelector('[data-countdown]').textContent=v.time;el.querySelector('time').dateTime=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);}};
  update();setInterval(()=>{if(!document.hidden)update();},1000);document.addEventListener('visibilitychange',update);window.addEventListener('pageshow',update);
 }
