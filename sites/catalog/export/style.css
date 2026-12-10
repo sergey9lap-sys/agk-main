@@ -1,0 +1,63 @@
+@font-face{font-family:Manrope;src:url(manrope-latin.woff2);font-display:swap;font-weight:200 800}
+@font-face{font-family:Manrope;src:url(manrope-cyrillic.woff2);font-display:swap;font-weight:200 800;unicode-range:U+0400-052F}
+*{box-sizing:border-box}
+body{margin:0;background:#041a29;color:#fbfcff;font:500 clamp(16px,1.48vw,19px)/1.36 Manrope,Arial,sans-serif}
+main{width:min(100%,1260px);margin:auto;padding-bottom:3vw}
+header,section{display:grid;grid-template-columns:47% 53%;align-items:center;background:radial-gradient(ellipse at 40% 50%,#10293a66,transparent 74%)}
+header>div,section:nth-of-type(even)>div{padding-left:14%}
+header>div{padding-block:26px}
+img{width:100%;height:auto;display:block;mask-image:linear-gradient(to right,transparent,#000 10% 91%,transparent),linear-gradient(transparent,#000 6% 94%,transparent);mask-composite:intersect}
+header img{mask-image:linear-gradient(to right,transparent,#000 12% 86%,transparent),linear-gradient(#000 79%,transparent);align-self:start}
+h1,h2{color:#ffdda0;font:400 clamp(28px,2.94vw,37px)/1.06 Georgia,'Times New Roman',serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.32vw,55px);font-style:italic;line-height:.98}
+h1:after{content:'';display:block;width:30%;height:3px;border-radius:4px;background:#f4ba5c;margin:23px 0 16px}
+p{margin:12px 0 0;max-width:47ch;text-wrap:pretty}
+section{padding-block:clamp(42px,5vw,68px)}
+section>div{padding:0 9% 0 3%}
+section:nth-of-type(even) img{grid-column:2;grid-row:1}
+section:nth-of-type(even)>div{padding-right:3%}
+a{display:flex;align-items:center;justify-content:center;gap:18px;width:min(100%,346px);min-height:48px;padding:10px 14px;margin:24px auto 0;color:#160e03;background:radial-gradient(ellipse at top,#fff0bd,transparent 71%),linear-gradient(#ffd584,#da993e);box-shadow:inset 0 1px 2px #fff1c0,0 5px 20px #f6af301c;border-radius:60px;text-decoration:none;font-size:16px;font-weight:800;text-align:center}
+a:after{content:'→';font:25px/1 Arial}
+a:hover{filter:brightness(1.09)}
+a:focus-visible{outline:3px solid white;outline-offset:5px}
+ul{list-style:none;margin:18px 0;padding:0;font-size:.93em}
+li{display:flex;gap:18px;align-items:center;margin:7px 0}
+li:before{content:'✓';color:#ffbd4c;border:1.5px solid;border-radius:50%;width:18px;height:18px;flex:none;text-align:center;font:16px/18px Arial}
+.roles,.facts,.notes{display:flex;margin-top:21px;font-size:.8em;line-height:1.32}
+.roles>div,.facts>div,.notes>div{flex:1;min-width:0}
+.roles{text-align:center}
+.roles>div+div,.facts>div+div{border-left:1px solid #bd904d99}
+svg{display:block;width:36px;height:32px;stroke:#ffc057;stroke-width:1.55;fill:none;margin:auto;flex:none}
+b{display:block;color:#ffda91;margin:4px 0;font-size:1.13em}
+.facts>div{display:flex;align-items:center;padding:0 5%;gap:12%}
+.facts svg{margin:0}
+.notes{gap:4%}
+.notes>div{border:1px solid #e0a551;border-radius:12px;padding:10px 10px 10px 36px;position:relative}
+.notes>div:before{content:'–';color:#ffc057;position:absolute;left:12px}
+@media(max-width:1000px){section>div{padding-right:5%}header>div,section:nth-of-type(even)>div{padding-left:9%}.facts>div{padding:0 3%;gap:7%}.roles{font-size:12px}}
+@media(max-width:760px){
+main{max-width:540px;padding-bottom:32px}
+header,section{display:flex;flex-direction:column}
+header>div,section>div,section:nth-of-type(even)>div{width:100%;padding:0 6%}
+header img{order:-1;margin-bottom:12px}
+header{text-align:center;padding-bottom:12px}
+h1{font-size:clamp(29px,9vw,44px)}h1:after{margin:18px auto 14px}
+header p{font-size:clamp(13px,3.55vw,17px);margin-inline:auto}
+section{padding:33px 0;gap:20px}
+h2{font-size:clamp(27px,7.6vw,35px)}
+.roles{margin-inline:-4%;font-size:clamp(11px,2.92vw,14px)}
+.roles b{font-size:1.04em}
+.roles>div{padding:0 2px}
+.facts>div{padding:0 2%;gap:8px}
+.facts svg{width:26px}
+.notes{gap:10px;flex-direction:column}
+a{width:100%;max-width:400px;min-height:50px;font-size:15px;gap:10px}
+}
+@media(max-width:370px){.roles{display:grid;gap:12px;text-align:left;margin-inline:0;font-size:14px}.roles>div+div{border:0}.roles svg{float:left;margin:10px 20px 0 0}.roles br{display:none}.roles br+*{margin-left:4px}.facts{font-size:12px}}
+h1{text-wrap:wrap;letter-spacing:-.018em}
+@media(min-width:761px){
+ h1{font-size:min(4.05vw,51px)}
+ h2{font-size:min(2.82vw,35.5px);letter-spacing:-.014em}
+ section:first-of-type>div{padding-right:6%}
+}
+@media(max-width:370px){h1{font-size:8.8vw}}

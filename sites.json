@@ -1,4 +1,5 @@
 {
+  "catalog": {"prebuilt":true,"editions":{"ru":{}}},
   "reccurent": { "prebuilt": true, "editions": { "ru": {} } },
   "mk-mm": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
   "metodologiya": { "prebuilt": true, "editions": { "com": {}, "ru": {} } },
