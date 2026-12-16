@@ -4,11 +4,11 @@ from pathlib import Path
 import os, shutil, time
 
 SOURCE = Path(__file__).resolve().parents[2] / 'sites/fest-com-static/method-fest'
-FILES = ['partners16.css', 'assets/hotz_black.svg', 'assets/partner-simonova.webp',
+FILES = ['partners16.css', 'assets/5sens-milk.png', 'assets/hotz_black.svg', 'assets/partner-simonova.webp',
          'assets/partner-kuznetsova.webp']
-BEFORE = 'ea9265dfa1bf8ec65930d02f5cb788cb4793e48fd9f1a88acc6416bf9d0d585a'
-STYLE = b'<link rel="stylesheet" href="venue10.css">'
-EXTRA = b'<link rel="stylesheet" href="partners16.css">'
+BEFORE = '7d348c143773f57ed179d806424a1e366b2d2070f3f93cf6a3d18313b65b68c9'
+STYLE = b'<link rel="stylesheet" href="partners16.css">'
+EXTRA = b'<link rel="stylesheet" href="partners16.css?v=5sens">'
 
 def block(data):
     start = data.index(b'<div class="grid six logos')
@@ -21,9 +21,9 @@ def patch(data):
         return data
     if sha256(old).hexdigest() != BEFORE or data.count(STYLE) != 1 or EXTRA in data:
         raise ValueError('Check RU partners before updating')
-    if updated.count(b'<div>') != 13 or updated.count(b'<aside ') != 4:
+    if updated.count(b'<div>') != 14 or updated.count(b'<aside ') != 5:
         raise ValueError('Unexpected number of partner cells')
-    return data.replace(old, updated, 1).replace(STYLE, STYLE + EXTRA)
+    return data.replace(old, updated, 1).replace(STYLE, EXTRA)
 
 def publish():
     import fcntl
