@@ -21,7 +21,7 @@ modal.addEventListener('click',e=>{
 for(const card of document.querySelectorAll('[data-plan]')){
   const key=card.dataset.plan, btn=card.querySelector('a'), name=card.querySelector('h3').textContent;
   const price=card.querySelector('.price strong').textContent;
-  const free=key==='basic', verb=free?'забронировать место':'купить билет';
+  const free=key==='basic', verb=free?'получить бесплатный билет для очного участия':'купить билет';
   btn.setAttribute('aria-label',btn.textContent+' — '+name);
   if(checkout[key]){btn.href=checkout[key]; continue}
   const draft='Здравствуйте! Хочу '+verb+' на МЕТОД:ФЕСТ в мае 2027 года — тариф «'+name+'», '+price;
@@ -31,7 +31,7 @@ for(const card of document.querySelectorAll('[data-plan]')){
     if(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)return;
     e.preventDefault();
     $('#ticketTitle').textContent=name+' — '+price;
-    $('.next').textContent=free?'Отправьте готовое сообщение организаторам в Telegram, чтобы подтвердить бронирование':'Напишите организаторам в Telegram, чтобы уточнить условия и получить ссылку на оплату — тариф уже указан в сообщении';
+    $('.next').textContent=free?'Билет даёт право на очное участие без доступа к записям конференции — для оформления напишите организаторам в Telegram':'Напишите организаторам в Telegram, чтобы уточнить условия и получить ссылку на оплату — тариф уже указан в сообщении';
     $('.message').href=btn.href;
     modal.showModal();
   });
