@@ -1,26 +1,33 @@
-/* Thirteen marks (6 + 7) and a row of three equally sized profile buttons. */
+/* Twelve logos followed by four captioned profiles. */
 section#partners .grid.logos.fest-partners {
   display:flex; flex-wrap:wrap; gap:0;
 }
 section#partners .grid.logos.fest-partners > div:nth-child(n) {
-  box-sizing:border-box; flex:0 0 calc(100% / 6); padding:10px 1%; height:clamp(126px,11vw,164px);
+  box-sizing:border-box; flex:0 0 calc(100% / 6);
+  padding:14px 1.5%; height:clamp(132px,11vw,164px);
 }
-section#partners .grid.logos.fest-partners > div:nth-child(n+7):nth-child(-n+13) {flex-basis:calc(100% / 7)}
-section#partners .grid.logos.fest-partners > div:nth-child(n+14) {
-  flex-basis:calc(100% / 3); padding:0; height:clamp(138px,12vw,168px);
+section#partners .grid.logos.fest-partners > div:nth-child(n+13) {
+  flex-basis:25%; padding:0; height:clamp(152px,13vw,184px);
 }
 section#partners .grid.logos.fest-partners > div:nth-child(n)::before,
 section#partners .grid.logos.fest-partners > div:nth-child(n)::after {display:block;content:""}
-section#partners .grid.logos.fest-partners > div:nth-child(6)::before,
-section#partners .grid.logos.fest-partners > div:nth-child(13)::before,
-section#partners .grid.logos.fest-partners > div:last-child::before,
-section#partners .grid.logos.fest-partners > div:nth-child(n+14)::after {display:none}
+@media (min-width:1100px) {
+  section#partners .grid.logos.fest-partners > div:nth-child(6n)::before,
+  section#partners .grid.logos.fest-partners > div:last-child::before,
+  section#partners .grid.logos.fest-partners > div:nth-child(n+13)::after {display:none}
+}
+@media (max-width:1099.98px) {
+  section#partners .grid.logos.fest-partners > div:nth-child(n) {flex-basis:25%;padding-inline:2.5%}
+  section#partners .grid.logos.fest-partners > div:nth-child(4n)::before,
+  section#partners .grid.logos.fest-partners > div:nth-child(n+13)::after {display:none}
+}
 #partners .fest-profile {
-  display:grid;place-items:center;align-content:center;gap:7px;
+  display:grid;place-items:center;align-content:center;gap:10px;
   width:100%;height:100%;padding:0;background:transparent;border:0;
   font:inherit;font-size:clamp(14px,1.2vw,18px);font-weight:600;line-height:1.15;
   color:#fff1d3;cursor:pointer;text-align:center;
 }
+section#partners .grid.logos .assistant img,
 section#partners .grid.logos .person img {
   width:clamp(64px,5vw,80px);height:clamp(64px,5vw,80px);
   padding:0;border-radius:50%;object-fit:cover;object-position:50% 24%;
@@ -39,10 +46,6 @@ section#partners .grid.logos .hotz img {width:88%;filter:brightness(0) invert(1)
 #partners .fest-bio b {font-size:1.25em;color:#ffce88}
 #partners .fest-bio p {margin:12px 0;color:inherit;line-height:1.45}
 #partners .fest-bio button {font:inherit;color:#ffce88;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
-section#partners .grid.logos .assistant img {
-  width:min(100%,clamp(82px,7.5vw,110px));height:auto;aspect-ratio:1;
-  max-height:100%;padding:0;object-fit:contain;border-radius:50%;
-}
 #partners .fest-bio .assistant-open {
   display:block;box-sizing:border-box;padding:12px 8px;border-radius:30px;
   margin:18px 0 4px;text-align:center;background:#ffa329;color:#351124;
@@ -50,19 +53,17 @@ section#partners .grid.logos .assistant img {
 }
 #partners .fest-bio .assistant-open:hover {background:#ffbf64}
 #partners .fest-bio .assistant-open:focus-visible {outline:2px solid white;outline-offset:3px}
-@media(max-width:800px){
-  section#partners .grid.logos.fest-partners > div:nth-child(n+11):nth-child(-n+13) {
-    flex-basis:calc(100% / 3);padding:8px 2%;height:clamp(88px,24vw,125px);
+@media(max-width:640px){
+  section#partners .grid.logos.fest-partners > div:nth-child(n) {
+    flex-basis:50%;padding:10px 4%;height:clamp(96px,26vw,128px);
   }
-  section#partners .grid.logos .assistant img {width:min(100%,clamp(72px,calc(24vw - 16px),100px))}
-
-  section#partners .grid.logos.fest-partners > div:nth-child(n):nth-child(-n+10) {
-    flex-basis:50%;padding:8px 3.5%;height:clamp(88px,24vw,125px);
-  }
-  section#partners .grid.logos.fest-partners > div:nth-child(-n+10):nth-child(even)::before {display:none}
-  section#partners .grid.logos.fest-partners > div:nth-child(n+14) {height:124px}
-  section#partners .grid.logos .person img {width:56px;height:56px}
-  #partners .fest-profile {font-size:clamp(12px,3.35vw,16px)}
+  section#partners .grid.logos.fest-partners > div:nth-child(n+13)::after {display:block}
+  section#partners .grid.logos.fest-partners > div:nth-child(even)::before,
+  section#partners .grid.logos.fest-partners > div:nth-last-child(-n+2)::after {display:none}
+  section#partners .grid.logos.fest-partners > div:nth-child(n+13) {height:136px;padding:0}
+  section#partners .grid.logos .person img,
+  section#partners .grid.logos .assistant img {width:62px;height:62px}
+  #partners .fest-profile {font-size:clamp(14px,3.6vw,16px)}
 }
 #partners .person picture {display:block;overflow:hidden;border-radius:50%;line-height:0}
 section#partners .grid.logos .person picture img {display:block;border-radius:0;transform:scale(1.35);transform-origin:62% 22%}
@@ -75,4 +76,4 @@ section#partners .grid.logos .bouquet img {
   box-sizing:border-box;width:auto;height:100%;min-height:0;max-height:100%;max-width:100%;
   padding:4px 7px;background:#fff3dc;border-radius:12px;object-fit:contain;
 }
-@media(max-width:800px){section#partners .grid.logos .bouquet {height:clamp(72px, calc(24vw - 16px), 109px)}}
+@media(max-width:640px){section#partners .grid.logos .bouquet {height:clamp(72px, calc(24vw - 16px), 109px)}}

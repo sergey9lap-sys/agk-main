@@ -4,11 +4,11 @@ from pathlib import Path
 import os, shutil, time
 
 SOURCE = Path(__file__).resolve().parents[2] / 'sites/fest-com-static/method-fest'
-FILES = ['assets/tvoibestassistbot.webp', 'partners16.css']
-CSS_BEFORE = '88043dea0304fecb314e4e38af3c31d56b479369db539908e4f9ee5d94c65d23'
-BEFORE = '82e8db43013e5d29ed0bbfb47a569b73643064426ec98f67b4172e63a8dd1354'
-STYLE = b'<link rel="stylesheet" href="partners16.css?v=bouquet17">'
-EXTRA = b'<link rel="stylesheet" href="partners16.css?v=assistant18">'
+FILES = ['partners16.css']
+CSS_BEFORE = '47a21afa26b6124089f691fa06f5d102a26b3732fd6a0d0c271a41bd04666605'
+BEFORE = '44da53ea0a7403da5c13fab79ef400a08ce271239c4f9dca8a2fca828c81e59a'
+STYLE = b'<link rel="stylesheet" href="partners16.css?v=assistant18">'
+EXTRA = b'<link rel="stylesheet" href="partners16.css?v=balance18">'
 
 def block(data):
     start = data.index(b'<div class="grid six logos')
@@ -47,9 +47,9 @@ def publish():
         print('Partners already current')
         return
     for p in (folder, main):
-        if (p / 'index.html').read_bytes() != original or sha256((p / 'partners16.css').read_bytes()).hexdigest() != CSS_BEFORE or (p / FILES[0]).exists():
+        if (p / 'index.html').read_bytes() != original or sha256((p / 'partners16.css').read_bytes()).hexdigest() != CSS_BEFORE:
             raise ValueError('Review changes on ' + str(p))
-    new = old.parent / ('assistant18-' + str(time.time_ns()))
+    new = old.parent / ('balance18-' + str(time.time_ns()))
     backup = Path('/var/backups/agk-main') / new.name
     backup.mkdir(mode=0o700)
     for name in ('partners16.css', 'index.html'):
@@ -91,12 +91,9 @@ def publish():
             target = main / name
             if target.read_bytes() != files[name]:
                 continue
-            if name == FILES[0]:
-                target.unlink()
-            else:
-                tmp = target.with_suffix('.' + new.name)
-                shutil.copy2(backup / name, tmp)
-                tmp.replace(target)
+            tmp = target.with_suffix('.' + new.name)
+            shutil.copy2(backup / name, tmp)
+            tmp.replace(target)
         raise
     print('PARTNERS_OK', new.name, 'previous', old.name)
 
