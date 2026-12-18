@@ -38,11 +38,12 @@
   #moderators .moderators-list {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
 }
 
-#moderators .mod-belanova {--crop:50% 36%}
+#moderators .mod-belanova {--crop:50% 37%}
+#moderators .mod-timchenko {--crop:50% 25%}
 #moderators .mod-gilmanova {--crop:50% 24%}
 #moderators .mod-brusnitsyna {--crop:50% 21%;--zoom:1.28}
 #moderators .mod-azarenok {--crop:50% 5%}
-#moderators .mod-chemeneva {--crop:50% 0%}
+#moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
 #moderators .moderator-quote {
  position:absolute;bottom:6px;right:6px;width:44px;height:44px;overflow:hidden;
  margin:0;padding:6px 0 0;border:1px solid #f2be87;border-radius:50%;

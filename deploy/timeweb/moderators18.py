@@ -5,7 +5,8 @@ SOURCE = Path(__file__).resolve().parents[2] / 'sites/fest-com-static/method-fes
 FILES = ['moderators18.css', 'assets/mod-belanova.webp', 'assets/mod-timchenko.webp', 'assets/mod-filippov.webp', 'assets/mod-segen.webp', 'assets/mod-chemeneva.webp', 'assets/mod-severina.webp', 'assets/mod-slobodyanyuk.webp', 'assets/mod-baklanova.webp']
 ANCHOR = b'<section id="honored-guests"'
 START = b'<section id="moderators"'
-CSS = b'<link rel="stylesheet" href="moderators18.css">'
+FILES.append('assets/mod-gilmanova.webp')
+CSS = b'<link rel="stylesheet" href="moderators18.css?v=18b">'
 STYLE = b'<link rel="stylesheet" href="schedule.css?v=dec19">'
 
 def patch(data):
