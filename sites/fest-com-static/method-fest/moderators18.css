@@ -22,7 +22,6 @@
   transform:scale(var(--zoom,1));transform-origin:var(--origin,50% 20%);
 }
 #moderators .mod-derkonos {--zoom:1.54;--origin:61% 49%;--crop:50% 27%}
-#moderators .mod-brusnitsyna {--zoom:1.32;--origin:60% 22%}
 #moderators .mod-segen {--zoom:1.75;--origin:46% 36%;--crop:50% 24%}
 #moderators .mod-slobodyanyuk {--zoom:1.52;--origin:49% 23%;--crop:50% 18%}
 #moderators .mod-severina {--crop:50% 19%}
@@ -41,7 +40,7 @@
 #moderators .mod-belanova {--crop:50% 37%}
 #moderators .mod-timchenko {--crop:50% 26%;--zoom:1.08;--origin:55% 16%}
 #moderators .mod-gilmanova {--crop:50% 24%}
-#moderators .mod-brusnitsyna {--crop:50% 21%;--zoom:1.28}
+#moderators .mod-brusnitsyna {--crop:50% 18%;--zoom:1.22;--origin:40% 19%}
 #moderators .mod-azarenok {--crop:50% 5%}
 #moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
 #moderators li p {overflow-wrap:anywhere}
