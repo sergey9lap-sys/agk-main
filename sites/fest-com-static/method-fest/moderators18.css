@@ -44,17 +44,14 @@
 #moderators .mod-brusnitsyna {--crop:50% 21%;--zoom:1.28}
 #moderators .mod-azarenok {--crop:50% 5%}
 #moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
-#moderators .mod-baklanova .moderator-photo {
-  margin-inline:auto;aspect-ratio:1;width:89.2857%;border-radius:50%;background:none;
-}
 #moderators li p {overflow-wrap:anywhere}
 @media(max-width:600px){
   #moderators .moderators-list {grid-template-columns:1fr;gap:19px}
   #moderators li {display:flow-root;padding-top:18px;border-top:1px solid #eeb27952}
-  #moderators li .moderator-photo, #moderators .mod-baklanova .moderator-photo {
+  #moderators li .moderator-photo {
     float:left;width:clamp(88px,26vw,124px);aspect-ratio:1;margin:0 14px 6px 0;
   }
-  #moderators li:not(.mod-baklanova) .moderator-photo {border-radius:15px}
+  #moderators li .moderator-photo {border-radius:15px}
   #moderators li h3 {font-size:clamp(18px,4.8vw,23px);margin:0 0 6px}
   #moderators li p {font-size:clamp(15px,3.7vw,16px);line-height:1.42}
 }
