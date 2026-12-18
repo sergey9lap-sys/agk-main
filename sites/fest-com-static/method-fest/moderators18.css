@@ -25,7 +25,7 @@
 #moderators .mod-brusnitsyna {--zoom:1.32;--origin:60% 22%}
 #moderators .mod-segen {--zoom:1.75;--origin:46% 36%;--crop:50% 24%}
 #moderators .mod-slobodyanyuk {--zoom:1.52;--origin:49% 23%;--crop:50% 18%}
-#moderators .mod-severina {--crop:50% 0%}
+#moderators .mod-severina {--crop:50% 19%}
 #moderators li h3 {
   margin:15px 0 6px;color:#ffe1ac;font:400 clamp(19px,1.63vw,24px)/1.28 var(--type-title,Prata,serif);
   letter-spacing:-.025em;text-wrap:balance;
@@ -44,20 +44,6 @@
 #moderators .mod-brusnitsyna {--crop:50% 21%;--zoom:1.28}
 #moderators .mod-azarenok {--crop:50% 5%}
 #moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
-#moderators .moderator-quote {
- position:absolute;bottom:6px;right:6px;width:44px;height:44px;overflow:hidden;
- margin:0;padding:6px 0 0;border:1px solid #f2be87;border-radius:50%;
- background:#361123;color:#ffdc9d;font:bold 43px/1 Georgia,serif;
-}
-#moderators .moderator-quote:focus-visible {outline:3px solid #ffab2d;outline-offset:2px}
-#severina-quote {
- margin:auto;padding:24px;max-height:80dvh;max-width:min(420px,88vw);
- border:1px solid #cb9564;border-radius:20px;background:#321122;color:#fff2df;
- font:400 18px/1.45 var(--type-body);
-}
-#severina-quote::backdrop {background:#180411ba}
-#severina-quote blockquote {margin:14px 0}
-#severina-quote button {font:inherit;min-height:44px;color:#ffd694;background:none;border:0;text-decoration:underline;padding:0 5px}
 @media(max-width:600px){
  #moderators .moderators-list {grid-template-columns:1fr;gap:15px}
  #moderators li {
@@ -68,11 +54,30 @@
  #moderators .moderator-photo {grid-column:1;grid-row:1/5;align-self:center;aspect-ratio:1;border-radius:15px}
  #moderators li h3 {grid-area:2/2;font-size:clamp(17px,4.8vw,23px);margin:0}
  #moderators li p {grid-area:3/2;font-size:clamp(13px,3.58vw,16px);line-height:1.32;margin-top:5px}
- #moderators .moderator-quote {bottom:0;right:0;width:100%;height:100%;color:transparent;border-radius:inherit;background:none;border:0;padding:0}
- #moderators .moderator-quote::after {
-   content:'“';position:absolute;bottom:3px;right:3px;box-sizing:border-box;
-   width:27px;height:27px;padding-top:3px;background:#361123;color:#ffdc9d;
-   font:bold 28px/1 Georgia,serif;border:1px solid #f2be87;border-radius:50%;
- }
- #moderators .moderator-quote:focus-visible {outline-offset:-3px}
+ #moderators li:has(details) {grid-template-rows:auto auto auto;align-content:start;--thumb:clamp(82px,24vw,120px)}
+ #moderators li:has(details) .moderator-photo {grid-row:1/4;align-self:start}
+ #moderators li:has(details) h3 {grid-row:1}
+ #moderators li:has(details) > p {grid-row:2;min-height:calc(var(--thumb) - 1.28 * clamp(17px,4.8vw,23px) - 49px)}
+ #moderators details {grid-area:3/2}
+ #moderators details[open] .mod-text {margin-left:calc(0px - clamp(82px,24vw,120px) - clamp(12px,3.8vw,19px));padding-top:7px}
+ #moderators details[open] .mod-text p {font-size:16px}
 }
+#moderators details {min-width:0;padding:0;border:none}
+@media(min-width:601px){
+ #moderators li:has(details) > p {min-height:2.8em}
+}
+#moderators summary {
+ display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;
+ cursor:pointer;list-style:none;color:#ffba62;font:600 15px/1.3 var(--type-body,"Golos Text",sans-serif)
+}
+#moderators summary::-webkit-details-marker {display:none}
+#moderators summary::after {content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+#moderators details[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#moderators summary:hover {color:#ffdeab}
+#moderators summary:focus-visible {outline:2px solid #ffa32e;outline-offset:2px}
+#moderators details:not([open]) summary span:nth-child(2),#moderators details[open] summary span:first-child {display:none}
+#moderators .mod-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#moderators .mod-text {padding-bottom:10px}
+#moderators .mod-text p {margin:0;line-height:1.5;overflow-wrap:anywhere}
+#moderators .mod-text p + p {margin-top:10px}
+#moderators .mod-text strong {color:#ffe0a6}
