@@ -1,4 +1,4 @@
-"""Update moderator profiles and terminal punctuation, preserving the live RU checkout and other pages."""
+"""Refresh both Derkonos profiles from the media kit, preserving the live RU checkout and other pages."""
 from pathlib import Path
 from hashlib import sha256
 import os, re, shutil, time
@@ -7,32 +7,30 @@ SOURCE = Path(__file__).resolve().parents[2] / 'sites/fest-com-static/method-fes
 FILES = ['moderators18.css']
 ANCHOR = b'<section id="honored-guests"'
 START = b'<section id="moderators"'
-PREVIOUS_CSS = b'<link rel="stylesheet" href="moderators18.css?v=18f">'
 CSS = b'<link rel="stylesheet" href="moderators18.css?v=18g">'
 
 
-def trim_copy(html):
-    # Only remove the final period of audited text nodes. Leave links,
-    # embedded data, internal punctuation and abbreviations in prose alone.
-    parts = re.split(r'(<(?:style|script)\b[^>]*>.*?</(?:style|script)>)', html, flags=re.S)
-    for i in range(0, len(parts), 2):
-        html_part = re.sub(r'(?<=\d )руб\.(?=</(?:del|strong)>| <span class="fest-fx">)', '₽', parts[i])
-        html_part = re.sub(r'(?<=[^>])\.(?=\s*(?:</(?:p|b|li)>|<a href="#venue">))', '', html_part)
-        parts[i] = html_part
-    return ''.join(parts).replace("напишите в службу заботы.'", "напишите в службу заботы'")
+def profile_blocks(data):
+    # Take just the two profiles, preserving the RU forms and the rest of the page.
+    tags = [(b'<li class="mod-derkonos">', b'</li>'),
+            ('<span class="guest-name">Антон Дерконос</span>'.encode(), b'</p>')]
+    for tag, end in tags:
+        if data.count(tag) != 1:
+            raise ValueError("Expected exactly one matching profile")
+        start = data.index(tag)
+        yield data[start:data.index(end, start) + len(end)]
 
 
 def patch(data):
     source = (SOURCE / 'index.html').read_bytes()
-    block = source[source.index(START):source.index(ANCHOR)]
-    if block.count(b'<li ') != 12 or block.count(b'<img ') != 12 or block.count(b'class="mod-facts"') != 12:
-        raise ValueError('Invalid moderator list')
-    if data.count(block) == 1 and data.count(CSS) == 1:
+    pairs = list(zip(profile_blocks(data), profile_blocks(source)))
+    if all(old == new for old, new in pairs):
         return data
-    if sha256(data).hexdigest() not in {'81ea010f13eeaa6dca211a9828536641eb04937b8eb13140b118e9d62e803b4d', '7830fcf26296abaa840c9e9cea565b092d03881f42bc8b549009c3eca0a484a4'}:
-        raise ValueError("Page has changed since 18f, review the live copy before publishing")
-    previous = data[data.index(START):data.index(ANCHOR)]
-    return trim_copy(data.replace(previous, block).replace(PREVIOUS_CSS, CSS).decode()).encode()
+    if sha256(data).hexdigest() not in {'b720246a71ce21b30fc8803bd977697690a1b29c42acd8cf0a542dba91f2a81d', '85fa46bf279b06b8ad92430aa7b9f2b01d2d884bca7658a20be26574bd906f16'}:
+        raise ValueError("Landing changed since 18g, review before publishing")
+    for old, new in pairs:
+        data = data.replace(old, new, 1)
+    return data
 
 
 def publish():
