@@ -43,14 +43,32 @@
 #moderators .mod-brusnitsyna {--crop:50% 18%;--zoom:1.22;--origin:40% 19%}
 #moderators .mod-azarenok {--crop:50% 5%}
 #moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
-#moderators li p {overflow-wrap:anywhere}
+#moderators li p {
+  font-weight:600;overflow-wrap:anywhere;
+}
+#moderators .mod-facts {
+  display:grid;gap:7px;margin-top:11px;
+  font:400 clamp(15px,1.08vw,16px)/1.4 var(--type-body,"Golos Text",sans-serif);
+  color:#f8e4db;text-wrap:pretty;overflow-wrap:anywhere;
+}
+#moderators .mod-facts span {
+  position:relative;display:block;padding-left:15px;
+}
+#moderators .mod-facts span::before {
+  content:"";position:absolute;left:0;top:.53em;
+  width:5px;height:5px;border-radius:50%;background:#ffad53;
+}
 @media(max-width:600px){
-  #moderators .moderators-list {grid-template-columns:1fr;gap:19px}
-  #moderators li {display:flow-root;padding-top:18px;border-top:1px solid #eeb27952}
-  #moderators li .moderator-photo {
-    float:left;width:clamp(88px,26vw,124px);aspect-ratio:1;margin:0 14px 6px 0;
+  #moderators .moderators-list {grid-template-columns:1fr;gap:20px}
+  #moderators li {
+    display:grid;grid-template-columns:clamp(86px,26vw,124px) minmax(0,1fr);
+    column-gap:14px;grid-template-rows:auto auto auto;
+    padding-top:20px;border-top:1px solid #eeb27952;
   }
-  #moderators li .moderator-photo {border-radius:15px}
-  #moderators li h3 {font-size:clamp(18px,4.8vw,23px);margin:0 0 6px}
-  #moderators li p {font-size:clamp(15px,3.7vw,16px);line-height:1.42}
+  #moderators li .moderator-photo {
+    grid-row:1/3;align-self:center;width:100%;aspect-ratio:1;border-radius:15px;
+  }
+  #moderators li h3 {align-self:end;font-size:clamp(18px,4.8vw,23px);margin:0 0 6px}
+  #moderators li p {font-size:clamp(15px,3.7vw,16px);line-height:1.35}
+  #moderators .mod-facts {grid-column:1/-1;margin-top:13px}
 }
