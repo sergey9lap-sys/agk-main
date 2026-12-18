@@ -6,8 +6,8 @@ FILES = ['moderators18.css', 'assets/mod-belanova.webp', 'assets/mod-timchenko.w
 ANCHOR = b'<section id="honored-guests"'
 START = b'<section id="moderators"'
 FILES.append('assets/mod-gilmanova.webp')
-PREVIOUS_CSS = b'<link rel="stylesheet" href="moderators18.css?v=18b">'
-CSS = b'<link rel="stylesheet" href="moderators18.css?v=18c">'
+PREVIOUS_CSS = b'<link rel="stylesheet" href="moderators18.css?v=18c">'
+CSS = b'<link rel="stylesheet" href="moderators18.css?v=18d">'
 STYLE = b'<link rel="stylesheet" href="schedule.css?v=dec19">'
 
 def patch(data):
@@ -20,7 +20,7 @@ def patch(data):
     if data.count(START) == 1 and data.count(ANCHOR) == 1 and data.count(PREVIOUS_CSS) == 1:
         from hashlib import sha256
         previous = data[data.index(START):data.index(ANCHOR)]
-        if sha256(previous).hexdigest() != "29a360203d585e4c2d7f92a8c594cfcf08a344f3d0867cc7879b6e28fda45259":
+        if sha256(previous).hexdigest() != "4a853d2f9db870a9825ba72fdc78ec85e05d2c6f503108bd5b6555cb4c92d26e":
             raise ValueError("Moderator content changed since previous release")
         return data.replace(previous, block).replace(PREVIOUS_CSS, CSS)
     if START in data or CSS in data or data.count(ANCHOR) != 1 or data.count(STYLE) != 1:

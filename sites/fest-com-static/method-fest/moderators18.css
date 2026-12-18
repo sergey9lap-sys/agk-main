@@ -39,45 +39,22 @@
 }
 
 #moderators .mod-belanova {--crop:50% 37%}
-#moderators .mod-timchenko {--crop:50% 25%}
+#moderators .mod-timchenko {--crop:50% 26%;--zoom:1.08;--origin:55% 16%}
 #moderators .mod-gilmanova {--crop:50% 24%}
 #moderators .mod-brusnitsyna {--crop:50% 21%;--zoom:1.28}
 #moderators .mod-azarenok {--crop:50% 5%}
 #moderators .mod-chemeneva {--crop:50% 61%;--zoom:1.65;--origin:74% 4%}
+#moderators .mod-baklanova .moderator-photo {
+  margin-inline:auto;aspect-ratio:1;width:89.2857%;border-radius:50%;background:none;
+}
+#moderators li p {overflow-wrap:anywhere}
 @media(max-width:600px){
- #moderators .moderators-list {grid-template-columns:1fr;gap:15px}
- #moderators li {
-   display:grid;grid-template-columns:clamp(82px,24vw,120px) minmax(0,1fr);
-   column-gap:clamp(12px,3.8vw,19px);grid-template-rows:1fr auto auto 1fr;
-   padding-block-start:15px;border-top:1px solid #eeb27952;
- }
- #moderators .moderator-photo {grid-column:1;grid-row:1/5;align-self:center;aspect-ratio:1;border-radius:15px}
- #moderators li h3 {grid-area:2/2;font-size:clamp(17px,4.8vw,23px);margin:0}
- #moderators li p {grid-area:3/2;font-size:clamp(13px,3.58vw,16px);line-height:1.32;margin-top:5px}
- #moderators li:has(details) {grid-template-rows:auto auto auto;align-content:start;--thumb:clamp(82px,24vw,120px)}
- #moderators li:has(details) .moderator-photo {grid-row:1/4;align-self:start}
- #moderators li:has(details) h3 {grid-row:1}
- #moderators li:has(details) > p {grid-row:2;min-height:calc(var(--thumb) - 1.28 * clamp(17px,4.8vw,23px) - 49px)}
- #moderators details {grid-area:3/2}
- #moderators details[open] .mod-text {margin-left:calc(0px - clamp(82px,24vw,120px) - clamp(12px,3.8vw,19px));padding-top:7px}
- #moderators details[open] .mod-text p {font-size:16px}
+  #moderators .moderators-list {grid-template-columns:1fr;gap:19px}
+  #moderators li {display:flow-root;padding-top:18px;border-top:1px solid #eeb27952}
+  #moderators li .moderator-photo, #moderators .mod-baklanova .moderator-photo {
+    float:left;width:clamp(88px,26vw,124px);aspect-ratio:1;margin:0 14px 6px 0;
+  }
+  #moderators li:not(.mod-baklanova) .moderator-photo {border-radius:15px}
+  #moderators li h3 {font-size:clamp(18px,4.8vw,23px);margin:0 0 6px}
+  #moderators li p {font-size:clamp(15px,3.7vw,16px);line-height:1.42}
 }
-#moderators details {min-width:0;padding:0;border:none}
-@media(min-width:601px){
- #moderators li:has(details) > p {min-height:2.8em}
-}
-#moderators summary {
- display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;
- cursor:pointer;list-style:none;color:#ffba62;font:600 15px/1.3 var(--type-body,"Golos Text",sans-serif)
-}
-#moderators summary::-webkit-details-marker {display:none}
-#moderators summary::after {content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
-#moderators details[open] summary::after {transform:translateY(2px) rotate(225deg)}
-#moderators summary:hover {color:#ffdeab}
-#moderators summary:focus-visible {outline:2px solid #ffa32e;outline-offset:2px}
-#moderators details:not([open]) summary span:nth-child(2),#moderators details[open] summary span:first-child {display:none}
-#moderators .mod-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#moderators .mod-text {padding-bottom:10px}
-#moderators .mod-text p {margin:0;line-height:1.5;overflow-wrap:anywhere}
-#moderators .mod-text p + p {margin-top:10px}
-#moderators .mod-text strong {color:#ffe0a6}
