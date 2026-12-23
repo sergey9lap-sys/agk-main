@@ -1,4 +1,5 @@
 {
+  "expedition": {"prebuilt":true,"editions":{"com":{},"ru":{}}},
   "mf_may2027": {"prebuilt":true,"editions":{"ru":{}}},
   "catalog": {"prebuilt":true,"editions":{"ru":{}}},
   "reccurent": { "prebuilt": true, "editions": { "ru": {} } },
