@@ -82,7 +82,7 @@ for (const [slug, site] of Object.entries(registry)) {
       await cp(resolve(siteRoot,'confirmation.html'),resolve(folder,'index.html'));
       const entry=resolve(output,slug,'index.html');
       const landing=await readFile(entry,'utf8');
-      await writeFile(entry,landing.replace('id="registration"', 'id="registration" data-success-path="'+path+'"'));
+      await writeFile(entry,(edition==='com'?landing.replace('ea86db1d647cea579096f97cd35ac83d79e4f894','b93925f34c80ecbbc644409e5d7a3c8277fc4963').replace('script?id=1706710','script?id=1706717'):landing).replace('id="registration"', 'id="registration" data-success-path="'+path+'"'));
     }
     if(slug==='premium-programs')await preparePremiumSurfaces(resolve(output,slug),edition);
     if(importedProducts.includes(slug))await prepareImportedProduct(resolve(output,slug),edition,slug);
