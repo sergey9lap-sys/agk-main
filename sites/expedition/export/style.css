@@ -840,3 +840,57 @@ body main section.results h2:before,body main section.results h2:after{content:"
 body main section.results h2:after{left:auto;right:18%}
 body main section.results h2{position:relative;width:100%;max-width:none}}
 body main .results .grid.get article:nth-child(n){isolation:auto}
+
+/* V20 */
+body main section.encore.night{display:block;background:none;padding:0;position:relative;min-height:0;height:auto}
+body main section.encore.night>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;position:static;margin:0}
+body main section.encore.night>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;left:0;top:0}
+body main .band.night{background:#102e33 url(light/hour-hd.webp) center center/100% 100% no-repeat!important;aspect-ratio:3/1;height:auto;min-height:0;padding:0;display:flex;align-items:center;justify-content:flex-end}
+body main .band.night :is(.glass),body main .band.night::before,body main .band.night::after,body main .band.night .boarding::before,body main .band.night .boarding::after{display:none!important}
+body main .band.night .boarding{position:static;transform:none;width:65%;margin:0 3% 0 0;padding:2vw 2.4vw;background:#092e30e6;border:1px solid #dfaa57;border-radius:2vw;box-shadow:none;display:flex;justify-content:space-between;align-items:center;gap:2vw;min-height:0;height:auto}
+body main .band.night .boarding span:first-child{font:italic 700 3.4vw/1 Cormorant,serif;color:#ffdfa2}
+body main .band.night .boarding span.date{font:600 1.65vw/1.35 Cormorant,serif;white-space:normal;flex:none;color:#fff4da}
+body main section.split.economy{background:#fff0dd!important;overflow:hidden}
+body main section.split.economy :is(.scenery),body main section.split.economy::before,body main section.split.economy::after,body main section.split.economy>div:first-of-type::before,body main section.split.economy>div:first-of-type::after{display:none!important}
+body main section.split.economy>div:first-of-type{background:none!important}
+body main section.split.economy img[src]{position:static;display:block;width:64%;height:auto;max-height:none;object-fit:contain;transform:none;mask:none;filter:none;opacity:1;mix-blend-mode:multiply;margin:20px auto 0;border-radius:0}
+body main section.audience{padding:3% 2%;background:#fff1df}
+body main section.audience h2{color:#102f25;font-style:italic;text-transform:uppercase;font-size:clamp(30px,3.8vw,72px);text-align:center}
+body main section.audience>p{font:700 clamp(18px,2vw,32px)/1.1 Cormorant,serif;color:#123426;max-width:34em;margin:12px auto 22px}
+body main section.audience .grid.who{width:100%;max-width:1560px;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw}
+body main section.audience .grid.who article:nth-child(n){display:block;position:relative;background:linear-gradient(120deg,#ffefd8,#ffe6c8);border:2px solid #fff8eb;box-shadow:0 4px 10px #68361130;border-radius:24px;padding:1.3vw 1.55vw;min-height:0;overflow:hidden}
+body main section.audience .grid.who article>div{display:block;padding:0;width:67%;margin:0}
+body main section.audience .grid.who article img[src]{position:absolute;inset:auto 0 5% auto;margin:0;width:34%;height:auto;float:none;transform:none;object-fit:contain}
+body main section.audience .grid.who article :is(h3,strong,p){font-family:Cormorant,serif;line-height:1.06;text-align:left;width:auto;max-width:none;padding:0;color:#142a21;margin:0;display:block;float:none;clear:none}
+body main section.audience .grid.who article h3{font-size:clamp(23px,2.25vw,37px);font-weight:700}
+body main section.audience .grid.who article strong{font-size:clamp(17px,1.52vw,25px);margin:10px 0;font-weight:700;background:linear-gradient(90deg,transparent,#ffd288 8%,#ffda96 74%,transparent)!important}
+body main section.audience .grid.who article p{font-size:clamp(17px,1.42vw,24px);font-weight:600}
+@media(max-width:1000px){body main section.audience .grid.who{grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:680px){
+body main section.audience{padding:30px 4%}
+body main section.audience .grid.who{grid-template-columns:1fr}
+body main section.audience .grid.who article:nth-child(n){padding:16px}
+body main section.audience .grid.who article img[src]{bottom:50%;transform:translateY(50%);width:32%}
+body main .band.night .boarding{display:block;text-align:center;padding:2vw}
+body main .band.night .boarding span:first-child{font-size:5.2vw}
+body main .band.night .boarding span.date{font-size:4vw;margin:4px auto 0;display:block;border:0;padding:0}
+}
+body main div.band.night{position:relative}
+body main div.band.night .boarding{position:absolute;inset:50% 3% auto auto;transform:translateY(-50%);margin:0;max-width:none;box-sizing:border-box}
+body main div.band.night .boarding span.date{display:flex;align-items:center;justify-content:center;flex-flow:column;gap:.22em;width:44%;border:0;margin:0;padding:0}
+body main div.band.night .boarding span.date:before,body main div.band.night .boarding span.date b{display:none}
+body main div.band.night .boarding span:first-child{width:53%;padding:0;margin:0;border:0}
+body main section.split.economy img[src]{display:none}
+body main section.split.economy>div:first-of-type::after{content:"";display:block!important;position:static;width:112%;aspect-ratio:490/234;margin:10px 0 0 -12%;background:url(light/art11.webp) left bottom/261.225% auto no-repeat;mask-image:linear-gradient(to right,transparent,black 10% 76%,transparent),linear-gradient(to bottom,transparent,black 5% 90%,transparent);mask-composite:intersect;opacity:1;mix-blend-mode:multiply}
+body main section.audience .grid.who article h3{width:134%;margin-bottom:12px}
+body main section.audience .grid.who article strong{display:inline;background:linear-gradient(90deg,transparent,#ffd288 8%,#ffda96 74%,transparent)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body main section.audience .grid.who article p{margin-top:10px}
+@media(max-width:680px){
+body main div.band.night .boarding span:first-child,body main div.band.night .boarding span.date{width:100%;max-width:none;display:block}
+body main div.band.night .boarding span.date{font-size:3.75vw}
+body main div.band.night .boarding span.date b{display:inline;font-size:2.5vw}
+body main section.audience .grid.who article h3{width:100%}}
+body main div.band.night .boarding span.date b{display:none!important}
+body main div.band.night .boarding span.date{font-size:2.2vw;line-height:1.04}
+@media(max-width:680px){body main div.band.night .boarding span.date{display:flex;flex-direction:row;gap:1.6vw;font-size:3.85vw;margin-top:1.4vw}}
+body main section.split.economy>div:first-of-type::after{mask-image:radial-gradient(ellipse 52% 64% at 50% 52%,black 68%,transparent 100%),linear-gradient(to bottom,transparent,black 4% 85%,transparent);mask-composite:intersect}
