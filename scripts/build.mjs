@@ -74,6 +74,16 @@ for (const [slug, site] of Object.entries(registry)) {
     const exported=resolve(siteRoot,'export');
     await staticFiles(exported);
     await cp(exported,resolve(output,slug),{recursive:true});
+    if(slug==='expedition'){
+      const path=config.successPath;
+      const folder=resolve(output,slug,edition==='ru'?'spasibo':'thanks');
+      if(path!=='/expedition/'+(edition==='ru'?'spasibo':'thanks')+'/')throw Error('Invalid expedition route');
+      await mkdir(folder,{recursive:true});
+      await cp(resolve(siteRoot,'confirmation.html'),resolve(folder,'index.html'));
+      const entry=resolve(output,slug,'index.html');
+      const landing=await readFile(entry,'utf8');
+      await writeFile(entry,landing.replace('id="registration"', 'id="registration" data-success-path="'+path+'"'));
+    }
     if(slug==='premium-programs')await preparePremiumSurfaces(resolve(output,slug),edition);
     if(importedProducts.includes(slug))await prepareImportedProduct(resolve(output,slug),edition,slug);
     continue;
