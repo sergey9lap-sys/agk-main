@@ -934,3 +934,61 @@ body main section.encore.night>div{top:8%;left:4%;width:46%}
 body main section.encore.night>div h2{font-size:7vw;margin-bottom:3vw}
 body main section.encore.night>div p{font-size:3.52vw;line-height:1.26;text-shadow:0 1px 3px #142b20}
 }
+
+/* V22: one scale for expedition */
+main{--title-size:clamp(32px,4.2vw,72px);--copy-size:clamp(16px,1.35vw,22px);--card-size:clamp(21px,1.95vw,32px);--action-size:clamp(14px,1.28vw,18px);--action-width:min(88vw,40vw,490px)}
+body main *{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important}
+body main :is(h1,h2,h2 em,.band .boarding>span:first-child){font:650 var(--title-size)/1.04 Cormorant,serif!important;letter-spacing:0!important;text-transform:none!important;text-wrap:balance}
+body main :is(p,li,.who strong,.route>div,.route strong,.get h3,.ocean h3,.money article h3){font:500 var(--copy-size)/1.38 Manrope,sans-serif!important;letter-spacing:0!important;text-wrap:pretty}
+body main :is(.who strong,.get h3,.ocean h3,.money article h3,.route strong){font-weight:750!important}
+body main :is(h3,.table-head span){font:700 var(--card-size)/1.08 Cormorant,serif!important;letter-spacing:0!important;text-wrap:balance}
+body main :is(.get,.ocean,.money) article h3{font:750 var(--copy-size)/1.38 Manrope,sans-serif!important}
+body main a.cta{box-sizing:border-box!important;width:var(--action-width)!important;min-width:var(--action-width)!important;max-width:none!important;height:76px!important;min-height:76px!important;padding:0 62px 0 20px!important;border-radius:48px!important;--stub:50px;font:800 var(--action-size)/1.24 Manrope,sans-serif!important;letter-spacing:0!important;text-align:center;text-wrap:balance;color:#341903!important}
+body main a.cta:not(.tearing){background:linear-gradient(#ffbd65,#ff982e)!important}
+body main section.results h2:before,body main section.results h2:after{display:none}
+body main section.split.economy>div:first-of-type h2{padding-inline:1.55vw}
+body main section.audience .grid.who article>div{width:69%}
+body main section.audience .grid.who article h3{width:125%}
+@media(min-width:901px) and (max-width:1199px){body main .coast.islands .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){main{--action-width:min(88vw,470px);--title-size:clamp(29px,6.8vw,42px);--copy-size:clamp(15px,3.8vw,17px)}
+body main .band.night{aspect-ratio:auto;min-height:180px;background-size:cover!important;background-position:25% center!important}
+body main .band.night .boarding{display:block;text-align:center}
+body main div.band.night .boarding span:first-child{display:block;width:100%}
+body main div.band.night .boarding span.date{width:100%;font-size:clamp(15px,3.85vw,21px)}
+body main .coast.islands .grid{grid-template-columns:1fr!important}
+body main .coast.islands .grid article p{width:100%;min-width:0}
+body main section.encore.night>div{width:48%;top:5%}
+body main section.encore.night>div h2{margin-bottom:10px}
+}
+@media(max-width:660px){body main section.encore.night>div p{line-height:1.28!important}
+body main .encore.night{aspect-ratio:auto!important;min-height:clamp(380px,104vw,560px)!important}
+body main section.encore.night>img{position:absolute;inset:0}
+body main section.encore.night>div{position:relative;inset:auto;margin:0;padding:24px 0 36px 4%;width:51%}
+body main section.audience .grid.who article h3{width:100%}
+body main section.audience .grid.who article>div{width:68%}
+body main section.audience .grid.who article img[src]{top:38%;bottom:auto;transform:none}
+body main section.coast.results .grid.get article{padding-inline:5px}
+}
+body main section.islands .grid.island{max-width:1550px}
+body main section.islands .grid.island article{display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;min-height:0;gap:12px;padding:14px;align-items:center}
+body main section.islands .grid.island article>div{display:contents}
+body main section.islands .grid.island article>img{display:block;position:static;width:100%;height:auto;aspect-ratio:1.15;object-fit:cover;mask:none;border-radius:12px;grid-area:1/1}
+body main section.islands .grid.island article h3{grid-area:1/2;margin:0;padding:0}
+body main section.islands .grid.island article p{grid-area:2/1/3/3;width:100%;margin:0;padding:0;align-self:start}
+body main .results .brass{width:100%;flex-shrink:0}
+body main section.encore.night>div h2{width:100%;max-width:100%}
+@media(min-width:901px) and (max-width:1120px){body main .coast.results .grid.get{grid-template-columns:repeat(3,1fr);row-gap:60px}}
+@media(max-width:370px){
+body main .results .grid.get{grid-template-columns:1fr;gap:16px}
+body main .results .grid.get article:nth-child(n){display:flex;flex-direction:row;padding:10px 6px}
+body main .results .grid.get article .brass{margin:0;width:38%;flex:none}
+
+body main section.islands .grid.island article{padding:9px}
+body main section.islands .grid.island article{grid-template-columns:26% minmax(0,1fr)}
+body main section.audience .grid.who article>div{width:100%}
+body main section.audience .grid.who article img[src]{width:24%;top:12px;right:5px}
+body main section.audience .grid.who article h3{width:77%;min-height:59px}
+}
+
+body main section.ocean .grid.want article img[src]{mix-blend-mode:normal!important;filter:none!important;mask:radial-gradient(ellipse 52% 55%,black 68%,transparent 99%)!important}
+
