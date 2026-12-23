@@ -992,3 +992,41 @@ body main section.audience .grid.who article h3{width:77%;min-height:59px}
 
 body main section.ocean .grid.want article img[src]{mix-blend-mode:normal!important;filter:none!important;mask:radial-gradient(ellipse 52% 55%,black 68%,transparent 99%)!important}
 
+
+/* V23. Boarding pass and shared GetCourse dialog */
+body main #ticket.night{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:clamp(24px,2.4vw,48px) 4%;background:#674328 url(light/bay.webp) center/cover}
+body main #ticket.night:before,body main #ticket.night:after{content:"";display:block;position:absolute;inset:0 auto 0 0;width:50%;z-index:-1;background:url(light/art13.webp) left center/auto 100% no-repeat;mask-image:linear-gradient(to right,#000 69%,transparent 100%);pointer-events:none}
+body main #ticket.night:after{left:auto;right:0;background-position:right center;mask-image:linear-gradient(to left,#000 69%,transparent 100%)}
+body main #ticket.night .pass{width:min(100%,max(610px,46vw));max-width:860px;padding:22px clamp(22px,3vw,54px);position:relative;background:linear-gradient(115deg,#fff8e9f5,#ffeac8ed),url(light/chart.webp) center/cover}
+#ticket .pass .eyebrow{margin:0 0 14px;text-align:left;width:fit-content;margin-right:auto;font-size:13px;border-bottom:1px solid #aa723a70;padding-bottom:7px}
+body main #ticket.night .pass h2{text-align:left;margin:0;color:var(--ink)}
+#ticket .pass .seal{top:12px;right:5%;scale:.8;transform-origin:top right}
+body main #ticket .pass p{margin:6px 0 0;text-align:left;max-width:none}
+body main #ticket .pass p:last-child{text-align:center;margin:0}
+body main #ticket .pass .route{margin:12px 0 0;padding:12px 0 4px;gap:10px 20px;border-top:1px solid #a979445e;border-bottom:none}
+#ticket .route strong{display:block;margin:0}
+body main #ticket.night .cta{margin:0 auto}
+@media(min-aspect-ratio:3/1) and (min-width:1700px){body main #ticket.night{min-height:33vw}}
+@media(max-width:700px){
+body main #ticket.night{padding:42px 4% 32px;background-position:60% center}
+body main #ticket.night:before,body main #ticket.night:after{display:none}
+body main #ticket.night .pass{padding:24px 21px}
+#ticket .pass .eyebrow{font-size:10px;letter-spacing:1px}
+#ticket .pass .seal{scale:.68;top:10px}
+#ticket .seal:before{display:none}
+body main #ticket .pass .route{grid-template-columns:1fr}
+}
+html:has(#signup[open]){overflow:hidden}
+#signup{padding:0;border:0;border-radius:22px;width:min(560px,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;margin:auto;background:#fff8eb;color:#113e33;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #0005}
+#signup::backdrop{background:#071d19b8}
+.modal-head{display:flex;position:sticky;top:0;z-index:3;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px 10px 20px;background:#fff8eb;font:650 clamp(20px,5.6vw,30px)/1.1 Cormorant,serif}
+.modal-head button{width:44px;height:44px;flex:none;border:0;background:#f3e5cd;color:inherit;font:28px/1 Manrope,sans-serif;border-radius:50%;cursor:pointer}
+.modal-head button:hover{background:#ffbf69}
+#signup #registration{display:block;width:100%;margin:0;padding:0;min-height:150px}
+#signup iframe{display:block;width:100%!important;border:0}
+body main #ticket.night .pass{background-blend-mode:normal;border-radius:26px;box-shadow:0 12px 30px #27180455}
+body main #ticket.night:before,body main #ticket.night:after{width:auto;height:100%;aspect-ratio:0.854;max-width:50%;mask-image:linear-gradient(to right,#000 76%,transparent)}
+body main #ticket.night:after{mask-image:linear-gradient(to left,#000 76%,transparent)}
+#signup #registration{font-size:0}
+@media(min-width:1500px){body main #ticket.night{min-height:33vw}}
+#ticket .pass .eyebrow{max-width:calc(100% - 34px);letter-spacing:.055em}
