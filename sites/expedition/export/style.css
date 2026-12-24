@@ -1030,3 +1030,16 @@ body main #ticket.night:after{mask-image:linear-gradient(to left,#000 76%,transp
 #signup #registration{font-size:0}
 @media(min-width:1500px){body main #ticket.night{min-height:33vw}}
 #ticket .pass .eyebrow{max-width:calc(100% - 34px);letter-spacing:.055em}
+
+/* Audience illustrations share the parchment colour. */
+body main section.audience .grid.who article img[src]{
+ mix-blend-mode:multiply!important;filter:brightness(1.12) contrast(1.08) saturate(.85)!important;
+ mask-image:radial-gradient(ellipse closest-side,#000 84%,transparent 114%)!important
+}
+@media(max-width:700px){
+ body main section.audience .grid.who article:nth-child(n){padding:15px 14px;border-radius:19px}
+ body main section.audience .grid.who article>div{width:71%}
+ body main section.audience .grid.who article img[src]{width:27%;inset:auto 2% 6% auto;max-height:none;transform:none}
+ body main section.audience .grid.who article h3{width:100%;min-height:0;margin-bottom:9px}
+ body main section.audience .grid.who article p{margin:9px 0 0}
+}
