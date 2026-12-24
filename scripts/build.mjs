@@ -75,6 +75,23 @@ for (const [slug, site] of Object.entries(registry)) {
     const exported=resolve(siteRoot,'export');
     await staticFiles(exported);
     await cp(exported,resolve(output,slug),{recursive:true});
+    if(slug==='reccurent' && edition==='com'){
+      await cp(resolve(siteRoot,'preview'),resolve(output,slug),{recursive:true});
+    }
+    if(['reccurent','mk-mm','catalog','mf_may2027'].includes(slug)){
+      for(const rel of await staticFiles(resolve(output,slug))){
+        if(!['index.html','thanks/index.html','spasibo/index.html'].includes(rel))continue;
+        const page=resolve(output,slug,rel);
+        // Replace legacy inline tracking and its consent notice together.
+        const html=(await readFile(page,'utf8'))
+          .replace(/<!-- Yandex\.Metrika counter -->[\s\S]*?<!-- \/Yandex\.Metrika counter -->/g,'')
+          .replace(/<noscript><div><img src="https:\/\/mc\.yandex\.ru\/watch\/110484880"[\s\S]*?<\/noscript>/g,'')
+          .replace(/<div class="cookie" data-cookie[^>]*>[\s\S]*?<\/div>/g,'');
+        if(html.includes('mc.yandex.ru/metrika')||html.includes('fbevents.js'))throw Error('Existing tracking: '+page);
+        const consent=withPremiumConsent(html,edition,{slug,webinar:true,theme:'consultation'});
+        await writeFile(page,withAnalytics(consent,edition,{consentCookie:'agk_cookie_consent_'+slug}));
+      }
+    }
     if(slug==='expedition'){
       const path=config.successPath;
       const folder=resolve(output,slug,edition==='ru'?'spasibo':'thanks');
