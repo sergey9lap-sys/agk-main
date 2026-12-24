@@ -38,14 +38,41 @@ footer{font-size:14px;padding:0 20px 12px}footer a{color:inherit;display:inline-
  .bonus{margin:auto;max-width:440px;padding:18px 15px 12px;font-size:15px;border-radius:22px}.bonus:before{width:23%;top:-6%}.amount{font-size:68px}.amount span{font-size:21px}.bonus small{margin-top:8px;font-size:14px}
  .choose{padding:16px 12px;border-radius:24px}p strong{padding:.35em .75em}nav{grid-template-columns:1fr;gap:10px}nav a{height:58px;font-size:21px}
 }
-</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><clipPath id="ribbon" clipPathUnits="objectBoundingBox"><path d="M.012 .29 Q.16 -.31 .44 .36 Q.5 .35 .54 .414 Q.85 .12 .97 .47 Q1 .55 .94 .645 L.935 .96 Q.72 .86 .59 .606 Q.47 .687 .4 .54 Q.04 .49 .012 .29"/></clipPath></defs></svg><main>
-<h1>Спасибо за регистрацию!</h1><h2>Ваши подарки<br>в рамках этой экспедиции</h2>
-<div class="display"><div class="books">
+.display{grid-template-columns:72% 26%;margin-top:3vw}
+.rewards{display:grid;grid-template-columns:58% 42%;padding:1.5vw 0 2vw;border:3px double #bd7d27;background:linear-gradient(120deg,#ffdfb5,#fff6e5 52%,#ffdeb1);border-radius:3vw;box-shadow:inset 0 0 0 2px #fff7ee,0 8px 18px #3e1b0940}
+.rewards section{display:grid;grid-template-rows:auto 1fr;align-items:center;position:relative}
+.rewards section+section:before{content:"";position:absolute;inset:4% auto 4% 0;width:1px;background:linear-gradient(transparent,#c28532 20% 80%,transparent)}
+.rewards h2{display:flex;align-items:center;text-align:left;gap:.4em;font-size:clamp(21px,2.12vw,33px);margin:0 auto 1.25vw;line-height:1.02}
+.rewards h2:before{content:"";flex:none;width:2em;height:2em;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23ffdf99' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M10 22v16h28V22M8 16h32v6H8zM24 16v22M24 16C1 15 17 0 24 16C45 15 31 0 24 16Z'/%3E%3C/svg%3E"),linear-gradient(135deg,#c37711,#602d00);box-shadow:0 0 0 2px #fff8df,0 3px 5px #69350552}
+.rewards .books{width:100%;padding:0;justify-content:center;margin:0}
+.rewards .books span{width:42%;transform:rotate(-4deg)}
+.rewards .books span+span{transform:rotate(-2deg)}
+.rewards .books span:only-child{width:58%;transform:rotate(-3deg)}
+.bonus{font-size:clamp(15px,1.33vw,21px);padding:12% 4% 7%}
+.amount{font-size:clamp(62px,6.8vw,110px)}
+.bonus small{border-radius:14px}
+@media(max-width:960px){
+.display{display:block}.bonus{max-width:480px;margin:20px auto;padding:18px 15px 12px}.amount span{font-size:21px}.bonus small{margin-top:7px}.bonus:before{width:22%}
+.rewards{padding:22px 0 26px}.rewards h2{margin-bottom:18px;font-size:2.9vw}
+}
+@media(max-width:700px){
+.rewards{display:block;border-radius:26px;padding:18px 0 14px;max-width:480px;margin:auto}
+.rewards h2{font-size:clamp(22px,6vw,29px)}
+.rewards section+section{display:flex;margin:22px 12px 0;padding:16px 0 4px;justify-content:space-evenly;border-top:1px solid #cd944f}
+.rewards section+section:before{display:none}
+.rewards section+section h2{margin:0;width:57%;font-size:clamp(21px,5.8vw,28px);display:block}
+.rewards section+section h2:before{display:block;margin-bottom:8px;width:1.5em;height:1.5em}
+.rewards section+section .books{width:35%}.rewards .books span:only-child{width:100%}
+.display{margin:18px auto}.bonus{max-width:480px}
+}
+@media(min-width:701px){.rewards section+section h2{font-size:min(1.83vw,28px);min-height:3.55em}.rewards section+section h2:before{width:1.7em;height:1.7em}}@media(min-width:701px) and (max-width:960px){.rewards section+section h2{font-size:2.52vw}}</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><clipPath id="ribbon" clipPathUnits="objectBoundingBox"><path d="M.012 .29 Q.16 -.31 .44 .36 Q.5 .35 .54 .414 Q.85 .12 .97 .47 Q1 .55 .94 .645 L.935 .96 Q.72 .86 .59 .606 Q.47 .687 .4 .54 Q.04 .49 .012 .29"/></clipPath></defs></svg><main>
+<h1>Спасибо за регистрацию!</h1>
+<div class="display"><div class="rewards"><section><h2><span>Ваши подарки<br>уже сейчас — сразу<br>после регистрации</span></h2><div class="books">
 <span><img src="../light/book0.webp" alt="Конструктор продукта мечты"></span>
 <span><img src="../light/book1.webp" alt="Какой экспертный продукт вам пора создать?"></span>
-<span><img src="../light/book2.webp" alt="От ретрита до бизнес-экспедиции"></span></div>
+</div></section><section><h2><span>Дополнительный подарок<br>на живой встрече<br>3 января 2027</span></h2><div class="books"><span><img src="../light/book2.webp" alt="От ретрита до бизнес-экспедиции"></span></div></section></div>
 <div class="bonus"><b>Мы начислили вам</b><div class="amount">500 <span>бонусных<br>рублей,</span></div>которые вы можете потратить в нашем магазине.<small>Ссылку на магазин мы отправим в чат‑боте.</small></div></div>
-<div class="choose"><p>Чтобы получить подарки и ссылку на живую встречу, которая состоится <b>3 января 2027</b>, <strong>выберите удобный мессенджер:</strong></p>
+<div class="choose"><p>Чтобы получить подарки и ссылку на живую встречу, <strong>выберите удобный мессенджер:</strong></p>
 <nav aria-label="Получить подарки">
 <a href="https://agkedu.getcourse.ru/tlgrm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 21 3q2-.8 1.5 2l-3 15q-.3 2-2.4.7L11 16q-1-.7 0-1.7l7-7q.4-.6-.4-.2L8 13.5q-.8.6-2 .2L2 12.6q-2-.7 0-1.6"/></svg>Telegram</a>
 <a href="https://agkedu.getcourse.ru/ss?ss=maxbot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-2.8 21.6L5 23q-2 .2-2-2l.2-3A11 11 0 0 1 12 1m0 5a6 6 0 1 0 .1 12A6 6 0 0 0 12 6"/></svg>MAX</a>
