@@ -1,31 +1,53 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Спасибо за регистрацию! · Продукт вашей мечты</title>
 <style>
-@font-face{font-family:C;src:url(../fonts/cormorant-cyrillic.woff2)}
-*{box-sizing:border-box}body{margin:0;background:#faead6;color:#19271d;text-align:center;font:18px Georgia,serif}
-main{position:relative;margin:auto;width:min(100%,150svh,1536px);aspect-ratio:3/2;background:url(../light/gifts.png) center/cover}
-.info{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-nav{position:absolute;top:84.5%;left:13.9%;width:78.4%;height:9.6%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.3%}
-nav a{display:block;border-radius:99px;cursor:pointer;transition:.2s}
-nav a:hover,nav a:focus-visible{box-shadow:0 0 0 3px white,0 0 16px #81440299;outline:2px solid #794607}
-footer{padding:14px;font:15px/1.6 system-ui}footer a{color:inherit}
-@media(max-width:800px){
-main{background:radial-gradient(ellipse at top,#fff9ed,transparent 48%),linear-gradient(#ffdfb3,#f9e5c8);aspect-ratio:auto;padding:22px 0 18px}
-.info{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
-h1,h2,p{margin:0 auto}h1{font:italic bold 9vw/.98 C,Georgia,serif;max-width:92%}h2{font:italic bold 5.6vw/1 C,Georgia,serif;padding:12px 0}
-.books{aspect-ratio:1046/459;background:url(../light/gifts.png) 0 41%/146.85% auto;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
-.bonus{width:90%;margin:12px auto 16px;padding:14px 10px;border-radius:20px;border:1px solid #e1ae68;background:linear-gradient(115deg,#fffaf0,#ffeac7);box-shadow:inset 0 0 0 3px #fff7e5,0 4px 9px #7b400e18;font-size:clamp(16px,4.4vw,22px)}
-.bonus strong{display:block;color:#8b470b;font:bold 7vw C,Georgia,serif}
-.bonus small{display:block;margin-top:7px;color:#773b00;font-size:.94em}
-p{width:90%;text-wrap:balance;font-size:clamp(16px,4.4vw,23px);line-height:1.25}
-nav{position:static;width:min(80%,360px);margin:14px auto 0;display:flex;flex-direction:column;gap:10px}
-nav a{aspect-ratio:380/98;background:url(../light/gifts.png) 18.4% 93.4%/404.21% auto;box-shadow:0 3px 6px #733b1833}
-nav a:nth-child(2){background-position:53% 93.4%}nav a:last-child{background-position:87.6% 93.4%}
+@font-face{font-family:manrope;src:url(../fonts/manrope-latin.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF;}
+@font-face{font-family:manrope;src:url(../fonts/manrope-cyrillic.woff2) format('woff2');font-weight:200 800;font-display:swap;}
+@font-face{font-family:cormorant;src:url(../fonts/cormorant-latin.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF;}
+@font-face{font-family:cormorant;src:url(../fonts/cormorant-cyrillic.woff2) format('woff2');font-weight:400 700;font-display:swap;}
+*{box-sizing:border-box}
+body{margin:0;text-align:center;color:#072e2c;background:#ffedd4;font:500 16px/1.42 Manrope,sans-serif}
+main{padding:2.2vw 4vw 28px;background:linear-gradient(to bottom,#ffe7c639,transparent 32%,transparent 54%,#f5ce97 76%,#ffedd4 100%),radial-gradient(ellipse 56% 35% at 50% 8%,#fff7e9 22%,#fff0d8eb 48%,transparent 99%),url(../light/bay.webp) center/cover}
+h1,h2,p{margin:0}h1,h2,.amount{font:650 clamp(42px,6vw,94px)/1.04 Cormorant,serif}
+h1:before{content:"";display:block;margin:0 auto 1vw;width:55%;height:2px;background:linear-gradient(90deg,transparent,#ac6314,transparent)}
+h2{font-size:clamp(26px,3vw,46px);margin:8px auto 0;max-width:18em;text-wrap:balance}
+.display{display:grid;grid-template-columns:62% 36%;gap:2%;align-items:center;max-width:1400px;margin:2.6vw auto 1.6vw}
+.books{display:flex;perspective:1600px;padding-inline:3%;align-items:end}
+.books span{width:33.333%;display:block;aspect-ratio:.71;overflow:hidden;position:relative;border-radius:3% 2% 2% 3%;box-shadow:0 3px 0 #ba8744,0 8px 8px #29190766,-7px 12px 18px #25140070;transform:rotate(-1deg)}
+.books img{display:block;position:absolute;width:111%;height:118%;left:-5.8%;top:-8%}
+.books span:first-child{transform:rotate(-6deg) rotateY(10deg);z-index:2}
+.books span:last-child{transform:rotate(4deg) rotateY(-9deg)}
+.bonus{position:relative;padding:9% 5% 6%;border:2px solid #fff9ed;border-radius:2em;background:linear-gradient(120deg,#ffdea5,#fff5e3 39%,#ffe4bc);box-shadow:inset 0 0 0 3px #d29b54,inset 0 0 28px #c786395e,4px 5px 0 #a76821,0 16px 26px #2f1b0780;font-size:clamp(16px,1.45vw,23px);text-wrap:balance}
+.bonus:before{content:"";position:absolute;top:-4%;right:-3%;width:34%;aspect-ratio:1.3;background:url(../light/gifts.png) 97.6% 22.3%/763% auto;clip-path:url(#ribbon);pointer-events:none}
+.amount{display:flex;justify-content:center;align-items:center;gap:.15em;color:#81430b;font-size:clamp(76px,8.7vw,140px)}
+.amount span{font-size:.26em;text-align:left}
+.bonus small{display:block;margin:5% auto 0;border-radius:30px;background:linear-gradient(110deg,#844210,#a95b13,#844210);padding:.5em;color:white;font-size:.84em}
+.choose{max-width:1180px;margin:auto;padding:20px 3% 26px;border-radius:64px 64px 32px 32px;background:linear-gradient(#fff0d9eb,#fff5e6);border:1px solid #fff;box-shadow:0 8px 26px #68350c24}
+p{font-size:clamp(16px,1.55vw,24px);text-wrap:balance}
+p strong{display:block;margin:12px auto 18px;width:fit-content;padding:.28em 1.6em;background:linear-gradient(100deg,#eda23f,#ffe29b,#f7b34a);border-radius:40px;box-shadow:0 2px 0 #995511;font-weight:800}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+nav a{height:clamp(60px,5.6vw,84px);display:flex;align-items:center;justify-content:center;gap:.55em;color:white;font-size:clamp(19px,2vw,32px);font-weight:800;text-decoration:none;border-radius:100px;border:3px solid #fff;box-shadow:0 4px 10px #62300440,inset 0 -5px 10px #06204640;background:linear-gradient(165deg,#129de8,#00459a);transition:filter .2s,box-shadow .2s}
+nav a:nth-child(2){background:linear-gradient(35deg,#181296,#7521ce 52%,#ea4280)}
+nav a:last-child{background:linear-gradient(165deg,#0787fa,#0031ab)}
+nav a:is(:hover,:focus-visible){outline:none;box-shadow:0 0 0 3px #8b5217,0 5px 15px #55381044;filter:brightness(1.08)}
+svg{width:1.42em;height:1.42em;fill:currentColor}
+footer{font-size:14px;padding:0 20px 12px}footer a{color:inherit;display:inline-block;padding:10px}
+@media(max-width:760px){
+ main{padding:20px 4% 16px;background-image:linear-gradient(transparent 45%,#ffedd4 61%),radial-gradient(ellipse 64% 36% at 50% 8%,#fff7e9 22%,#fff0d8eb 48%,transparent 99%),url(../light/bay.webp);background-size:cover,100% 62%,auto 62%;background-position:top center;background-repeat:no-repeat}
+ h1{font-size:clamp(38px,10.5vw,62px);text-wrap:balance}h2{font-size:clamp(23px,6vw,34px);max-width:13em}
+ .display{display:block;margin:24px auto 18px}.books{margin:0 auto 20px;max-width:470px}
+ .bonus{margin:auto;max-width:440px;padding:18px 15px 12px;font-size:15px;border-radius:22px}.bonus:before{width:23%;top:-6%}.amount{font-size:68px}.amount span{font-size:21px}.bonus small{margin-top:8px;font-size:14px}
+ .choose{padding:16px 12px;border-radius:24px}p strong{padding:.35em .75em}nav{grid-template-columns:1fr;gap:10px}nav a{height:58px;font-size:21px}
 }
-</style></head><body><main>
-<div class="info"><h1>Спасибо за регистрацию!</h1><h2>Ваши подарки<br>в рамках этой экспедиции</h2>
-<div class="books" role="img" aria-label="Конструктор продукта мечты. Какой экспертный продукт вам пора создать? От ретрита до бизнес-экспедиции."></div>
-<div class="bonus">Мы начислили вам <strong>500 бонусных рублей,</strong>которые вы можете потратить в нашем магазине.<small>Ссылку на магазин мы отправим в чат‑боте.</small></div>
-<p>Чтобы получить подарки и ссылку на живую встречу, которая состоится <b>3 января 2027</b>, выберите удобный мессенджер:</p></div>
-<nav aria-label="Получить подарки"><a href="https://agkedu.getcourse.ru/tlgrm" aria-label="Telegram"></a><a href="https://agkedu.getcourse.ru/ss?ss=maxbot" aria-label="MAX"></a><a href="https://vk.com/app6622219_-210982065#themeId=33822" aria-label="ВКонтакте"></a></nav>
-</main><footer>Вебинар «Продукт вашей мечты» Александры Горевой-Куртышевой · 3 января 2027 года в 12:00<br><a href="../#program">Вернуться к программе</a></footer></body></html>
-
+</style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><clipPath id="ribbon" clipPathUnits="objectBoundingBox"><path d="M.012 .29 Q.16 -.31 .44 .36 Q.5 .35 .54 .414 Q.85 .12 .97 .47 Q1 .55 .94 .645 L.935 .96 Q.72 .86 .59 .606 Q.47 .687 .4 .54 Q.04 .49 .012 .29"/></clipPath></defs></svg><main>
+<h1>Спасибо за регистрацию!</h1><h2>Ваши подарки<br>в рамках этой экспедиции</h2>
+<div class="display"><div class="books">
+<span><img src="../light/book0.webp" alt="Конструктор продукта мечты"></span>
+<span><img src="../light/book1.webp" alt="Какой экспертный продукт вам пора создать?"></span>
+<span><img src="../light/book2.webp" alt="От ретрита до бизнес-экспедиции"></span></div>
+<div class="bonus"><b>Мы начислили вам</b><div class="amount">500 <span>бонусных<br>рублей,</span></div>которые вы можете потратить в нашем магазине.<small>Ссылку на магазин мы отправим в чат‑боте.</small></div></div>
+<div class="choose"><p>Чтобы получить подарки и ссылку на живую встречу, которая состоится <b>3 января 2027</b>, <strong>выберите удобный мессенджер:</strong></p>
+<nav aria-label="Получить подарки">
+<a href="https://agkedu.getcourse.ru/tlgrm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 21 3q2-.8 1.5 2l-3 15q-.3 2-2.4.7L11 16q-1-.7 0-1.7l7-7q.4-.6-.4-.2L8 13.5q-.8.6-2 .2L2 12.6q-2-.7 0-1.6"/></svg>Telegram</a>
+<a href="https://agkedu.getcourse.ru/ss?ss=maxbot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-2.8 21.6L5 23q-2 .2-2-2l.2-3A11 11 0 0 1 12 1m0 5a6 6 0 1 0 .1 12A6 6 0 0 0 12 6"/></svg>MAX</a>
+<a href="https://vk.com/app6622219_-210982065#themeId=33822"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 5h4c.5 5 2.9 8.4 5.5 9V5h4v5.2c2.5-.3 5.1-3 6-5.2H24a13 13 0 0 1-5.7 7 14 14 0 0 1 5.7 7h-4.6c-1-2.6-3.6-4.7-5.9-4.9V19C5 19 .5 13.4 0 5"/></svg>ВКонтакте</a></nav></div></main>
+<footer>Вебинар «Продукт вашей мечты» Александры Горевой-Куртышевой · 3 января 2027 года в 12:00<br><a href="../#program">Вернуться к программе</a></footer></body></html>
