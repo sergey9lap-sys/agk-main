@@ -1036,10 +1036,13 @@ body main section.audience .grid.who article img[src]{
  mix-blend-mode:multiply!important;filter:brightness(1.12) contrast(1.08) saturate(.85)!important;
  mask-image:radial-gradient(ellipse closest-side,#000 84%,transparent 114%)!important
 }
+
 @media(max-width:700px){
- body main section.audience .grid.who article:nth-child(n){padding:15px 14px;border-radius:19px}
- body main section.audience .grid.who article>div{width:71%}
- body main section.audience .grid.who article img[src]{width:27%;inset:auto 2% 6% auto;max-height:none;transform:none}
- body main section.audience .grid.who article h3{width:100%;min-height:0;margin-bottom:9px}
- body main section.audience .grid.who article p{margin:9px 0 0}
+ body main section.audience .grid.who article:nth-child(n){display:grid;grid-template-columns:64% 36%;grid-template-rows:auto auto auto;gap:0;padding:15px 14px;border-radius:19px;text-align:left}
+ body main section.audience .grid.who article>div{display:contents}
+ body main section.audience .grid.who article img[src]{position:static;grid-area:2/2/4/3;width:111%;justify-self:start;align-self:center;max-height:100%;transform:none;max-width:none}
+ body main section.audience .grid.who article h3{grid-area:1/1/2/3;width:100%;min-height:0;margin:0 0 9px}
+ body main section.audience .grid.who article strong{grid-area:2/1;align-self:end;margin:0;background:none!important}
+ body main section.audience .grid.who article strong span{background:linear-gradient(90deg,#ffcd7780,#ffda96 72%,transparent);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ body main section.audience .grid.who article p{grid-area:3/1;align-self:start;margin:9px 0 0}
 }
