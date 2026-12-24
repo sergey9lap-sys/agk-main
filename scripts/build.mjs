@@ -75,6 +75,14 @@ for (const [slug, site] of Object.entries(registry)) {
     const exported=resolve(siteRoot,'export');
     await staticFiles(exported);
     await cp(exported,resolve(output,slug),{recursive:true});
+    if(slug==='reccurent' && edition==='ru'){
+      const preview=resolve(output,'reccurent-preview');
+      await cp(resolve(siteRoot,'preview'),preview,{recursive:true});
+      const entry=resolve(preview,'index.html');
+      const html=(await readFile(entry,'utf8')).replace(/<div class="cookie" data-cookie[^>]*>[\s\S]*?<\/div>/g,'');
+      const consent=withPremiumConsent(html,edition,{slug,webinar:true,theme:'consultation'});
+      await writeFile(entry,withAnalytics(consent,edition,{consentCookie:'agk_cookie_consent_reccurent'}));
+    }
     if(slug==='reccurent' && edition==='com'){
       await cp(resolve(siteRoot,'preview'),resolve(output,slug),{recursive:true});
     }
