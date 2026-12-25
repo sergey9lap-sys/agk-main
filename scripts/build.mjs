@@ -100,6 +100,7 @@ for (const [slug, site] of Object.entries(registry)) {
         await writeFile(page,withAnalytics(consent,edition,{consentCookie:'agk_cookie_consent_'+slug}));
       }
     }
+    if(slug==='reccurent' && edition==='ru') await (await import('./reccurent-preview.mjs')).connectPreview(output);
     if(slug==='expedition'){
       const path=config.successPath;
       const folder=resolve(output,slug,edition==='ru'?'spasibo':'thanks');
