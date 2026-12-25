@@ -84,9 +84,35 @@ footer{font-size:14px;padding:0 20px 12px}footer a{color:inherit;display:inline-
  .choose nav a{height:50px;font-size:19px}
  main .display{width:100%;box-sizing:border-box}
 }
+@media(max-width:700px){
+ main .display,main .rewards{display:contents}
+ main h1{margin-bottom:10px}
+ main .rewards section,main .choose{width:100%;max-width:480px;margin:0 auto 16px;padding:14px 12px;border:2px solid #fff3d8;border-radius:22px;background:linear-gradient(125deg,#ffdfb4,#fff7e9 54%,#ffe1ba);box-shadow:0 4px 14px #48250c30,inset 0 0 0 1px #be843f}
+ main .rewards section:first-child{order:-1;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:0;border-radius:22px 22px 0 0;border-bottom:0;padding:14px}
+ main .rewards section:first-child h2{margin:0;font-size:clamp(18px,5.15vw,25px);line-height:1.08;width:54%;display:block}
+ main .rewards section:first-child h2:before,main .rewards section:first-child br{display:none}
+ main .rewards section:first-child br+*{margin:0}
+ main .rewards section:first-child .books{width:44%;max-width:172px}
+ main .rewards .books span{width:48%}
+ main .choose{order:-1;border-radius:0 0 22px 22px;border-top:0;padding:10px 12px 12px;background:#fff3e1}
+ main .choose strong{margin:0 auto 9px}
+ main .choose nav{gap:6px}
+ main .choose nav a{height:46px}
+ main .bonus{width:96%}
+ body .premium-cookie{display:grid;grid-template-columns:1fr 1fr;gap:7px;left:50%;transform:translateX(-50%);bottom:6px;width:min(480px,96%);padding:10px;font-size:13px;line-height:1.25;border-radius:16px}
+ body .premium-cookie[hidden]{display:none}
+ body .premium-cookie p{grid-column:1/-1;margin:0}
+ body .premium-cookie button{margin:0;padding:4px;font-size:13px;min-height:44px}
+}
+@media(max-width:700px) and (max-height:610px){
+ main h1{font-size:26px;margin-bottom:6px}
+ main .rewards section:first-child{padding:9px 13px}
+ main .rewards section:first-child .books{max-width:110px}
+ main .choose p,main .choose strong{font-size:14px}
+}
 </style></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><clipPath id="ribbon" clipPathUnits="objectBoundingBox"><path d="M.012 .29 Q.16 -.31 .44 .36 Q.5 .35 .54 .414 Q.85 .12 .97 .47 Q1 .55 .94 .645 L.935 .96 Q.72 .86 .59 .606 Q.47 .687 .4 .54 Q.04 .49 .012 .29"/></clipPath></defs></svg><main>
 <h1>Спасибо за регистрацию!</h1>
-<div class="display"><div class="rewards"><section><h2><span>Ваши подарки<br>уже сейчас — сразу<br>после регистрации</span></h2><div class="books">
+<div class="display"><div class="rewards"><section><h2><span>Ваши подарки <br>уже сейчас — сразу <br>после регистрации</span></h2><div class="books">
 <span><img src="../light/book0.webp" alt="Конструктор продукта мечты"></span>
 <span><img src="../light/book1.webp" alt="Какой экспертный продукт вам пора создать?"></span>
 </div></section><section><h2><span>Дополнительный подарок<br>на живой встрече<br>3 января 2027</span></h2><div class="books"><span><img src="../light/book2.webp" alt="От ретрита до бизнес-экспедиции"></span></div></section></div>
