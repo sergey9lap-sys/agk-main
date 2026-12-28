@@ -1061,3 +1061,76 @@ body main section.audience .grid.who article img[src]{
  body main section.audience .grid.who article:nth-child(3)::before{transform:rotate(-48deg) translateY(14%)}
  body main section.audience .grid.who article img[src]{transform-origin:left center;transform:scale(1.025)}
 }
+
+/* 28.12 · One continuous photograph under the live heading */
+body main section.atlas:not(.sea){
+ position:relative;isolation:isolate;display:grid;place-items:start center;
+ padding:0;margin:0;width:100%;height:auto;min-height:0;aspect-ratio:2;
+ background:#262413;overflow:hidden;gap:0
+}
+body main section.atlas:not(.sea)::before,body main section.atlas:not(.sea)::after,
+body main section.atlas.sea::after{content:none;display:none}
+body main section.atlas:not(.sea) h2{
+ position:relative;z-index:1;margin:0;align-self:center;grid-area:1/1;
+ transform:none;top:auto;width:100%;max-width:none;padding:0 2vw;
+ text-shadow:0 2px 10px #100e08aa
+}
+body main section.atlas:not(.sea){grid-template-rows:35% 65%}
+body main section.atlas:not(.sea) .covers{
+ position:absolute;inset:0;max-width:none;max-height:none;width:100%;height:100%;
+ padding:0;margin:0;mask:none;transform:none;aspect-ratio:auto;z-index:0
+}
+body main section.atlas:not(.sea) .covers img{
+ display:block;position:absolute;inset:0;margin:0;width:100%;height:100%;
+ max-width:none;max-height:none;object-fit:cover;object-position:center bottom;
+ transform:none;mask:none;filter:none
+}
+body main section.atlas.sea::before{
+ background:linear-gradient(180deg,#fff1decb,#fff1deb8 17%,#fff1de33 29vw,#f9deb8 55vw),url(light/bay.webp) center top/100% auto no-repeat;
+ mask:none;filter:none;transform:none
+}
+@media(max-width:1000px){
+ body main section.split.economy{padding-bottom:clamp(26px,6vw,44px)}
+ body main section.atlas:not(.sea){aspect-ratio:1.45}
+}
+@media(max-width:720px){
+ body main section.atlas:not(.sea){aspect-ratio:auto;grid-template-rows:auto 59vw;padding-top:22px}
+ body main section.atlas:not(.sea) .covers{inset:auto 0 0;height:89vw;mask-image:linear-gradient(transparent,#000 20%)}
+ body main section.atlas:not(.sea) h2{padding-bottom:16px}
+ body main section.atlas.sea::before{background:linear-gradient(#fff1decc,#fff1de99 21%,#f9deb800 31%,#f9deb8 49%),url(light/bay.webp) center top/auto 50% no-repeat}
+}
+.exp-footer{background:#102f29;color:#f8eedc;padding:clamp(32px,4.5vw,78px) 6vw 20px;font:500 16px/1.55 Manrope,sans-serif;text-align:left}
+.exp-footer .exp-columns,.exp-footer .exp-credit{display:grid;max-width:1320px;margin:auto;gap:24px;grid-template-columns:1.25fr 1fr 1.15fr}
+.exp-footer h3{font:700 26px/1.15 Cormorant,Georgia,serif;color:#f7dca6;margin:0 0 14px}
+.exp-footer p,.exp-footer a{display:block;font:inherit;color:inherit;margin:0;padding:4px 0;max-width:100%;width:fit-content;text-align:left}
+.exp-footer a{text-decoration:underline;text-decoration-color:#edca863d;text-underline-offset:4px}
+.exp-footer a:hover,.exp-footer a:focus-visible,.exp-footer button:hover{color:#ffce7a;text-decoration-color:currentColor}
+.exp-footer .exp-credit{grid-template-columns:1fr auto;align-items:center;border-top:1px solid #f8d38142;margin-top:30px;padding:18px 0 0;font-size:14px}
+body .exp-footer button.premium-cookie-settings{margin:12px auto 0;font-size:14px;min-height:44px;display:block}
+@media(max-width:800px){
+ .exp-footer .exp-columns{grid-template-columns:1fr 1fr}
+ .exp-columns>div:first-child{grid-column:1/-1}
+ .exp-footer a{min-height:44px;padding:10px 0}
+}
+@media(max-width:600px){.exp-footer .exp-columns,.exp-footer .exp-credit{grid-template-columns:1fr;gap:18px}.exp-footer .exp-credit{gap:4px}.exp-footer h3{margin-bottom:6px}}
+
+/* The shoreline stays above the contact links on narrow screens. */
+.exp-footer{
+ --shore:clamp(178px,19vw,340px);
+ position:relative;isolation:isolate;background:#092923;
+ padding-top:var(--shore);text-shadow:0 1px 4px #04221e
+}
+.exp-footer::before{
+ content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
+ height:min(100%,calc(var(--shore) + 310px));
+ background:linear-gradient(180deg,transparent 0,rgba(6,35,31,.1) calc(var(--shore) * .58),rgba(6,35,31,.82) var(--shore),#092923 100%),
+ url(light/bay.webp) center 52%/cover no-repeat
+}
+@media(max-width:900px){
+ .exp-footer{--shore:34vw}
+ .exp-footer::before{height:69vw;background-position:center,58% center}
+}
+@media(max-width:600px){
+ .exp-footer{--shore:48vw}
+ .exp-footer::before{height:89vw;background-position:center,68% center}
+}
