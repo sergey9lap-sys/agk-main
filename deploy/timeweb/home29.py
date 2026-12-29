@@ -4,10 +4,10 @@ from zipfile import ZipFile
 from io import BytesIO
 import hashlib, shutil, os, tempfile, urllib.request, re, time
 
-ARCHIVE = "https://raw.githubusercontent.com/sergey9lap-sys/agk-main/93f44f863d7c9e60978bc3fc74f467ada890d5f9/deploy/timeweb/home29.zip"
+ARCHIVE = "https://raw.githubusercontent.com/sergey9lap-sys/agk-main/14c439a8092ec1d9d4cefb36674b0d7ca9b83b97/deploy/timeweb/home29.zip"
 DOMAIN = "https://agkedu.ru/"
 OLD = "a255b348e86afbf60bc031e41f3c3fd194d9116e098687fa035eccdd14595048"
-ZIP = "b6d2f4316a9d49a86b879cc40c6bae520f4a9d5832cb54e66b66b5c74aefdc22"
+ZIP = "914d977c39e00ebbe0df790983b0d34ca912103768126faf46c411d48e562fbb"
 ASSETS = "agk-home-29dec5"
 CLUB = "club-tariffs"
 ROOT = Path("/var/www/agkedu-stage-2237948")
