@@ -23,7 +23,7 @@ def fetch(url):
         check(r.geturl()==url and r.status==200,"URL "+url)
         return r.read(7000000)
 def run():
-    home=ROOT/"index.html"
+    home=ROOT/"page28861814.html"
     check(ROOT.resolve()==ROOT and home.is_file() and not home.is_symlink(),"root")
     check(digest(home.read_bytes())==OLD,"homepage has changed")
     for n in (ASSETS,CLUB):
@@ -80,7 +80,7 @@ def run():
             changed=True
             verify("index.html")
             for p,v in data.items():
-                check((ROOT/p).read_bytes()==v,p)
+                check((home if p=="index.html" else ROOT/p).read_bytes()==v,p)
         except BaseException:
             if changed:
                 check(home.read_bytes()==data["index.html"],"newer change to home; inspect backup")
