@@ -1,6 +1,13 @@
+import {readFileSync} from 'node:fs';
 import {withPremiumConsent} from './premium-surfaces.mjs';
 import {withAnalytics} from './analytics.mjs';
 export function expedition(html,edition,thanks=false){
+ if(edition==='com' && !thanks){
+   const card=readFileSync(new URL('../sites/expedition/registration-com.html',import.meta.url),'utf8').trim();
+   const match=html.match(/<div id="registration" data-success-path="\/expedition\/thanks\/">(<script id="b93925f34c80ecbbc644409e5d7a3c8277fc4963" src="https:\/\/agkedu\.getcourse\.ru\/pl\/lite\/widget\/script\?id=1706717"><\/script>)<\/div>/);
+   if(!match)throw new Error('Check COM expedition registration markup');
+   html=html.replace(match[0],()=>card.replace('%%WIDGET%%',()=>match[1]));
+ }
  const id=edition==='com'?110484887:110484880;
  const page=withAnalytics(withPremiumConsent(html,edition,{slug:'expedition',webinar:true}),edition,{consentCookie:'agk_cookie_consent_expedition'});
  const event=thanks?'CompleteRegistration':'ExpeditionFormOpen';
